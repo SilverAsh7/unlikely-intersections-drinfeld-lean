@@ -1,0 +1,2877 @@
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Unlikely Intersections for Drinfeld Modules in Positive Characteristic},
+  pdfauthor={Dakota Charles Baker},
+  pdfsubject={Version 1, 14 December 2026},
+  pdfkeywords={Drinfeld modules, Andre-Oort, Bogomolov, Zilber-Pink, unlikely intersections}
+}
+
+%
+%
+\newif\ifdraft
+\draftfalse
+\newcommand{\draftnote}[1]{\ifdraft\par\smallskip\noindent
+  \fcolorbox{red!70!black}{red!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \small\textbf{Draft note.} #1}}\par\smallskip\fi}
+%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{introthm}{Theorem}
+\newtheorem{citedthm}[theorem]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fbar}{\mathbb{F}}
+\newcommand{\Ci}{\mathbb{C}_\infty}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Aff}{\mathbb{A}}
+\newcommand{\Af}{\mathbb{A}_f}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\hh}{\widehat{h}}
+\newcommand{\Om}{\Omega}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Det}{Det}
+
+\title[Unlikely intersections for Drinfeld modules]{Unlikely Intersections
+for Drinfeld Modules in Positive Characteristic}
+
+%
+%
+\author{Dakota Charles Baker}
+\email{dcb@dakotacharlesbaker.com}
+\date{Version 1, 14 December 2026}
+
+%
+\subjclass[2020]{Primary 11G09; Secondary 11G50, 14G17, 11G18}
+\keywords{Drinfeld modules, Drinfeld modular varieties, Andr\'e--Oort,
+Bogomolov, Zilber--Pink, unlikely intersections, canonical heights,
+positive characteristic}
+
+\begin{document}
+
+%
+%
+%
+%
+%
+%
+\begin{abstract}
+We prove three groups of results on unlikely intersections for Drinfeld
+modules, and one conditional theorem.  First, for a Drinfeld modular variety over a global function field,
+the Zariski closure of any set of CM points is a finite union of special
+subvarieties, also when the CM fields are inseparable over the base.  The
+separable case is a theorem of Hubschmid; the inseparable case rests on a
+fixed finite place at which inseparability forces a non-central Hecke
+displacement of bounded size, whatever the conductor of the CM order.
+Second, we prove a uniform Bogomolov theorem for Drinfeld
+$\Fq[T]$-modules in generic characteristic: given $q$, the rank $r$, an
+ambient dimension $g$ and a degree bound $\Delta$, there are $\varepsilon_0>0$
+and $N_0$ such that, for every Drinfeld module $\phi$ of rank $r$ and every
+irreducible subvariety $X\subseteq\Ga^g$ of degree at most $\Delta$, the
+Zariski closure of the points of $X$ of canonical height at most
+$\varepsilon_0H(\phi)$ is a union of translates of connected
+$\phi$-submodules of total degree at most $N_0$.  Here $H(\phi)$ is an
+explicit coefficient height of $\phi$, and the translating points cannot in
+general be taken to be torsion points.  Third, in special characteristic the
+standard formulation of the Zilber--Pink conjecture fails for every product of
+Drinfeld modules with two isotrivial factors, already in the square of the
+rank-one module $\psi_T=\tau$, and also for a variety with no torsion points.
+For products with at most one non-isotrivial factor it holds if and only if
+there is at most one isotrivial factor.  Finally, for products of pairwise
+non-isogenous Drinfeld modules in generic characteristic in which at most four
+coordinates belong to repeated isogeny classes, we derive the Zilber--Pink
+finiteness statement from three explicitly stated hypotheses, which are not
+proved here.
+\end{abstract}
+
+\maketitle
+
+\begin{center}\small Version 1, 14 December 2026\end{center}
+
+\ifdraft
+\begin{center}
+\fcolorbox{red!70!black}{red!8}{\parbox{0.92\linewidth}{\centering
+\textbf{DRAFT --- NOT FOR POSTING.}\\[2pt]
+\textbf{Working copy.}\\[2pt]
+\small This banner, the source comments and the draft switch are removed in
+the posting copy.}}
+\end{center}
+\fi
+
+%
+%
+%
+
+%
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Unlikely intersections}
+
+Let $G$ be a commutative algebraic group, or a Shimura variety, or a mixed
+Shimura variety, together with its collection of special subvarieties.  An
+irreducible component $W$ of $X\cap S$, for a subvariety $X$ and a special
+subvariety $S$ of $G$, is \emph{atypical} if
+\[
+  \dim W>\dim X+\dim S-\dim G .
+\]
+The Zilber--Pink conjecture, formulated by Zilber \cite{Zil02} for
+semiabelian varieties and by Pink \cite{Pin05a,Pin05b} for mixed Shimura
+varieties, and in the multiplicative setting by Bombieri, Masser and Zannier
+\cite{BMZ99,BMZ07}, predicts that every $X$ has only finitely many maximal
+atypical subvarieties.  It contains the Manin--Mumford and Mordell--Lang
+conjectures, the André--Oort conjecture, and the Bogomolov conjecture as
+special or limiting cases.
+
+Drinfeld modules provide a positive-characteristic setting in which every one
+of these statements has a natural analogue.  Torsion points of a Drinfeld
+module play the role of torsion points of an abelian variety, and CM points
+of Drinfeld modular varieties play the role of CM points of Shimura varieties.
+The analogues of Manin--Mumford and Mordell--Lang were treated by Denis
+\cite{Den92b}, Scanlon \cite{Sca02} and Ghioca \cite{Ghi05}, with dynamical
+and family versions by Ghioca and Tucker \cite{GT08} and Ghioca and Hsia
+\cite{GH13}, and corrected formulations for $T$-modules by Demangos
+\cite{Dem16}.  André--Oort for Drinfeld modular varieties was proved by Breuer
+for curves in products of Drinfeld modular curves \cite{Bre05} and for
+Drinfeld modular varieties under conditions on the CM points at a fixed
+prime \cite{Bre12}, and by Hubschmid for separable CM fields
+\cite{Hub13}.  %
+%
+This paper contains three groups of results in this setting, and a
+conditional theorem for fixed products in generic characteristic.
+
+\subsection{André--Oort with inseparable CM fields}
+
+Let $F$ be a global function field with finite field of constants $\Fq$, let
+$\infty$ be a place of $F$ and let $A\subset F$ be the ring of elements
+regular away from $\infty$.  For $r\ge1$ and a compact open subgroup
+$\cK\subseteq\GL_r(\Af)$ let $M^r_\cK$ be the Drinfeld modular variety of
+rank $r$ and level $\cK$ (Section~\ref{subsec:ao-setting}).  A point of
+$M^r_\cK$ is a CM point if the endomorphism algebra of its Drinfeld module is
+a field $E$ of degree $r$ over $F$, its \emph{CM field}.  Such a field is
+imaginary, but it need not be separable over $F$.
+
+%
+%
+%
+\begin{introthm}[André--Oort, inseparable CM fields allowed]
+\label{thm:intro-ao}
+Let $\Sigma$ be a set of CM points of $M^r_\cK$, whose CM fields may be
+separable or inseparable over $F$.  Then the Zariski closure of $\Sigma$ is a
+finite union of special subvarieties of $M^r_\cK$.
+\end{introthm}
+
+The special subvarieties are those of Breuer and Pink: images of Drinfeld
+modular varieties attached to imaginary extensions $F'/F$ of degree dividing
+$r$ under restriction of coefficients and Hecke correspondences, where $F'$ may
+be inseparable over $F$ (Definition~\ref{def:special}).  A CM field of degree
+$r$ can be inseparable over $F$ only when $p$ divides $r$, where $p$ is the
+characteristic.  For $p\nmid r$ Theorem~\ref{thm:intro-ao} is therefore
+Hubschmid's theorem \cite{Hub13}, whose hypothesis excludes inseparable CM
+fields; %
+%
+%
+Theorem~\ref{thm:intro-ao} treats exactly the case that this hypothesis
+excludes.  The proof of that case uses no estimate for class numbers or
+Galois orbits.  It rests on one local observation: an inseparable extension
+is ramified at every place, so at a fixed finite place $v$ the CM field
+always supplies an element whose multiplication operator moves the CM lattice
+by a non-central Hecke operator with elementary divisors in $[-1,r-1]$, for
+every order and every conductor (Lemmas~\ref{lem:displacement}
+and~\ref{lem:insep-local}).  Combined with the openness of the adelic Galois
+image of Pink and Rütsche \cite{PR09}, this forces a Zariski-dense set of such
+points to lie on a full component (Theorem~\ref{thm:ao-hodge}).
+
+\subsection{A uniform Bogomolov theorem}
+
+Let now $A=\Fq[T]$, let $K$ be a field with a family of non-archimedean
+absolute values satisfying the product formula (for instance a global
+function field), with absolute height $h$ on $\overline K$, let $\theta\in K$ with
+$h(\theta)>0$, and let $\phi$ be a Drinfeld $A$-module of rank $r$ over
+$\overline K$ with $\phi_T=\theta+g_1\tau+\cdots+g_r\tau^r$; it has generic
+characteristic.  Let $\hh_\phi$ be its canonical height, and give a point of
+$\Ga^g$ the coordinatewise maximum $\hh_\phi(x)=\max_i\hh_\phi(x_i)$
+(Section~\ref{subsec:heights}).  The module acts diagonally on $\Ga^g$; a
+\emph{connected $\phi$-submodule} is a connected algebraic subgroup of $\Ga^g$
+stable under this action.  For $X\subseteq\Ga^g$ and $\eta\ge0$ put
+$S_\eta(X)=\{x\in X:\hh_\phi(x)\le\eta\}$.  Let $H(\phi)>0$ be the coefficient
+height defined in~\eqref{eq:Hphi}; it satisfies $H(\phi)\ge h(\theta)/(q^r-1)$.
+
+%
+%
+%
+\begin{introthm}[Uniform Bogomolov]
+\label{thm:intro-bog}
+Fix $q$, $r$, $g$ and $\Delta$.  There are $\varepsilon_0>0$ and $N_0$,
+depending only on $q,r,g,\Delta$, with the following property.  For every
+such $K$ and every Drinfeld $\Fq[T]$-module $\phi$ of rank $r$ over $\overline K$
+with $\phi_T'(0)=\theta$, $h(\theta)>0$, and every geometrically irreducible
+subvariety $X\subseteq\Ga^g$ of degree at most $\Delta$,
+\[
+  \overline{S_{\varepsilon_0H(\phi)}(X)}=\bigcup_{\nu=1}^{m}(z_\nu+V_\nu),
+  \qquad \sum_{\nu=1}^m\deg V_\nu\le N_0,
+\]
+where each $V_\nu$ is a connected $\phi$-submodule (possibly zero), each
+$z_\nu+V_\nu$ is contained in $X$, and each $z_\nu$ lies in
+$S_{\varepsilon_0H(\phi)}(X)$.
+\end{introthm}
+
+If $h(\theta)=1$, the same holds with the absolute threshold
+$\varepsilon_0/(q^r-1)$ in place of $\varepsilon_0H(\phi)$
+(Corollary~\ref{cor:bog-absolute}).
+
+In particular, if $X$ is not a translate of a connected $\phi$-submodule by
+any point, the points of $X$ of height at most $\varepsilon_0H(\phi)$ are not
+Zariski dense in $X$, and the number of such points lying on no
+positive-dimensional translate of a connected submodule contained in $X$ is
+at most $N_0$ (Corollary~\ref{cor:bog-consequences}).  The translates in
+Theorem~\ref{thm:intro-bog} cannot in general be torsion translates: a line
+through a deep division point of a fixed non-torsion point gives, for every
+$\varepsilon>0$, a degree-one counterexample to the uniform statement with
+torsion translates (Example~\ref{ex:translate}).  For a fixed module and a
+fixed variety the translates can be taken to be torsion after lowering the
+threshold, and one recovers the fixed-module statement
+(Corollary~\ref{cor:fixed}).
+
+The proof has two halves.  For a variety that is not a translate of an
+algebraic subgroup, the difference variety $\overline{X-X}$ has larger
+dimension than $X$, and a determinant estimate on finite quotients of the
+local filled Julia sets, summed over all places by the product formula, makes
+collisions of small points in a fixed Julia cell too frequent to be
+compatible with that dimension (Proposition~\ref{prop:nonadditive}).  For a
+translate of an algebraic subgroup that is not a $\phi$-submodule, the
+equations of the subgroup generate, in the skew field of the Frobenius
+operator, operators of non-zero Frobenius order that preserve smallness; their
+products with powers of $\phi_T$ span a space of dimension $(n+1)^2$, while a
+leading-coefficient interpolation argument at a single place bounds the
+dimension of that space linearly in $n$ (Proposition~\ref{prop:additive}).
+Besides the positivity of $H(\phi)$, which comes from $h(\theta)>0$, generic
+characteristic enters exactly once, through the transcendence of $\theta$
+(Lemma~\ref{lem:quadratic}).
+
+\subsection{Zilber--Pink in special characteristic}
+
+For a product $G$ of Drinfeld modules over an algebraically closed field the
+\emph{standard} special subvarieties are the translates of connected algebraic
+submodules by torsion points.  In special characteristic the finite field of
+constants produces many torsion points: for the rank-one module $\psi_T=\tau$
+every element of $\overline{\mathbb F}_q$ is a torsion point.  The following
+makes the resulting obstruction explicit in the Zilber--Pink setting.  It is
+the familiar finite-field obstruction of positive-characteristic
+Manin--Mumford theory, compare \cite{Sca02,Ghi05,Dem16}, and we claim no
+priority for it.  %
+
+%
+\begin{introthm}
+\label{thm:intro-fail}
+Let $\psi_T=\tau$, an isotrivial Drinfeld module of rank one and special
+characteristic $(T)$, over an algebraically closed field of characteristic
+$p$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The hyperbola $xy=1$ in $\psi^2$ has infinitely many maximal atypical
+points, and $V(xy-1)\times\Ga\subseteq\psi^3$ has infinitely many maximal
+atypical curves, each of expected dimension zero.
+\item In special characteristic, every product of Drinfeld modules containing
+two isotrivial factors contains a hypersurface with infinitely many maximal
+atypical subvarieties.
+\item There is a smooth irreducible threefold $X\subseteq\psi^5$ with no
+torsion points, contained in no proper subvariety defined over
+$\overline{\mathbb F}_q$, with infinitely many maximal atypical curves, each
+of expected dimension zero.
+\end{enumerate}
+\end{introthm}
+
+A Drinfeld module is isotrivial if it becomes isomorphic, over an algebraic
+closure, to one with coefficients in $\overline{\mathbb F}_q$; this happens only
+in special characteristic.  With one non-isotrivial factor the dichotomy is
+sharp.
+
+%
+%
+\begin{introthm}
+\label{thm:intro-criterion}
+Let $K$ be an algebraically closed field of special characteristic, let
+$I_1,\dots,I_s$ be isotrivial Drinfeld $\Fq[T]$-modules over $K$, and let
+$G$ be either $I_1\times\cdots\times I_s$ or $N\times I_1\times\cdots\times
+I_s$ for a non-isotrivial Drinfeld module $N$ over $K$.  Every irreducible
+subvariety of $G$ has finitely many maximal atypical subvarieties for the
+standard special subvarieties if and only if $s\le1$.
+\end{introthm}
+
+The positive direction rests on a finiteness statement for torsion points of
+bounded degree of a non-isotrivial module over a field finitely generated
+over $\overline{\mathbb F}_q$ (Lemma~\ref{lem:packing} and
+Corollary~\ref{cor:bounded-degree}), proved by a packing argument at a
+place of bad reduction that does not count constants.
+
+\subsection{Fixed products in generic characteristic}
+
+In generic characteristic there are no isotrivial modules.  Let
+$G=\prod_i\phi_i^{n_i}$ be a product of pairwise non-isogenous Drinfeld
+$\Fq[T]$-modules over an algebraically closed field, with a common
+characteristic map $T\mapsto\theta$, $\theta$ transcendental, and with the $p$-adic
+valuations of their ranks all equal; we call such a product
+\emph{normalized}.  Let $n_{\rm rep}=\sum_{n_i\ge2}n_i$ be the number of
+coordinates in repeated isogeny classes.  In Section~\ref{sec:generic} we
+state three hypotheses (H1)--(H3) on such products, concerning optimal
+subvarieties, a pair of strict rank inequalities, and a relative finiteness
+statement for points of bounded projected height.  We do not prove them here.
+
+%
+%
+\begin{introthm}
+\label{thm:intro-cond}
+Let $G$ be a normalized product in generic characteristic, with special
+subvarieties the torsion translates of connected submodules, and with
+$n_{\rm rep}\le4$.  If (H1), (H2) and (H3) hold for $G$, then every irreducible
+subvariety of $G$ has only finitely many maximal atypical subvarieties.
+\end{introthm}
+
+The proof (Theorem~\ref{thm:nrep-cond}) shows that in the two profiles
+$\{4\}$ and $\{2,2\}$ that are not settled by the rank inequalities alone,
+those inequalities force both extremal ranks, which puts the relative
+finiteness hypothesis in force.  Under (H2) and (H3) alone, every curve in a
+normalized product has only finitely many optimal points of special dimension
+at most two (Theorem~\ref{thm:curves-cond}).
+
+\subsection{Related work}
+\label{subsec:related}
+
+The conjectures are those of Zilber \cite{Zil02}, Pink \cite{Pin05a,Pin05b}
+and Bombieri, Masser and Zannier \cite{BMZ99,BMZ07}.  For Drinfeld modules,
+the torsion and finitely generated cases go back to Denis \cite{Den92b},
+Scanlon \cite{Sca02} and Ghioca \cite{Ghi05}, with the dynamical and family
+versions of Ghioca and Tucker \cite{GT08} and Ghioca and Hsia \cite{GH13}.
+Demangos \cite{Dem16} records an example attributed to Denis showing that
+the naive Manin--Mumford statement for $T$-modules needs correction, and
+formulates corrected conjectures.  André--Oort for Drinfeld modular varieties
+is due to Breuer \cite{Bre05,Bre12} and Hubschmid \cite{Hub13}; the
+strategies of Edixhoven and Yafaev \cite{EY03} and of Pila and Zannier
+\cite{PZ08} underlie the classical theory.  Anglès, Armana, Bosser and Pazuki
+\cite{AABP24} treat effective questions for singular moduli of rank-two
+Drinfeld modules.  Binyamini and Kato \cite{BK25} proved a Pila--Wilkie type
+counting theorem over $\Fq((t))$, and Binyamini, Novikov and Saettone
+\cite{BNS26} an Ax--Schanuel theorem for the Drinfeld $j$-function in odd
+characteristic; these are the counting and functional-transcendence inputs
+of the Pila--Zannier method in this setting.  The arguments of the present
+paper use neither.  %
+Canonical heights of Drinfeld modules are due to Denis \cite{Den92a}; lower
+bounds for them were obtained by Ghioca \cite{Ghi07}, Bosser and Galateau
+\cite{BG} and Ingram \cite{Ing14}.  Bogomolov-type statements for a fixed
+Drinfeld module were considered by Ghioca \cite{Ghi06,Ghi09}, see also the
+references there; for abelian varieties the Bogomolov conjecture is due to
+Ullmo \cite{Ull98} and Zhang \cite{Zha98}, and the uniform versions over
+number fields to Dimitrov, Gao and Habegger \cite{DGH21}, Kühne
+\cite{Kuh21}, Gao, Ge and Kühne \cite{GGK21} and Yuan \cite{Yua21}.  To our
+knowledge Theorem~\ref{thm:intro-bog} is the first Bogomolov statement for
+Drinfeld modules that is uniform in the module, and
+Theorem~\ref{thm:intro-ao} the first André--Oort statement for Drinfeld
+modular varieties that admits inseparable CM fields.
+%
+%
+%
+
+\subsection{Organization}
+
+Section~\ref{sec:conv} fixes conventions.  Section~\ref{sec:ao} proves
+Theorem~\ref{thm:intro-ao}, Section~\ref{sec:bog} proves
+Theorem~\ref{thm:intro-bog}, Section~\ref{sec:zp} proves
+Theorems~\ref{thm:intro-fail} and~\ref{thm:intro-criterion}, and
+Section~\ref{sec:generic} proves Theorem~\ref{thm:intro-cond}.  The
+introduction makes no mathematical claim beyond the statements proved in
+Sections~\ref{sec:ao}--\ref{sec:generic}.
+
+%
+\section{Conventions}
+\label{sec:conv}
+
+\subsection{Drinfeld modules}
+
+Let $A$ be the ring of functions regular away from a fixed place $\infty$ of
+a global function field with constant field $\Fq$; in
+Sections~\ref{sec:bog} and~\ref{sec:zp}, $A=\Fq[T]$.  An \emph{$A$-field} is a
+field $K$ with a ring homomorphism $\iota\colon A\to K$; the ideal $\ker\iota$ is the
+\emph{characteristic}, which is \emph{generic} if it is $0$ and \emph{special}
+otherwise.  We write $K\{\tau\}$ for the ring of additive polynomials
+$\sum_i c_i\tau^i$, $\tau(x)=x^q$, with multiplication by composition.  A
+\emph{Drinfeld module} over $K$ is a ring homomorphism $\phi\colon A\to
+K\{\tau\}$, $a\mapsto\phi_a$, such that the constant term of $\phi_a$ is
+$\iota(a)$ and $\phi\neq\iota$.  For $A=\Fq[T]$, $\phi$ is determined by
+$\phi_T=\iota(T)+g_1\tau+\cdots+g_r\tau^r$ with $g_r\neq0$, and $r$ is the
+\emph{rank}.  The \emph{torsion} of $\phi$ is the set $\phi_{\rm tor}$ of
+$x\in\overline K$ with $\phi_a(x)=0$ for some $a\neq0$.  A Drinfeld module is
+\emph{isotrivial} if it is isomorphic over $\overline K$ to a Drinfeld module
+with coefficients in $\overline{\mathbb F}_q$; this forces $\iota(A)$ to be
+finite, so isotrivial modules exist only in special characteristic.
+
+For Drinfeld modules $\phi_1,\dots,\phi_n$ over $K$ the product
+$G=\phi_1\times\cdots\times\phi_n$ is $\Ga^n$ with the diagonal action
+$a\cdot(x_i)=(\phi_{i,a}(x_i))$.  A \emph{connected submodule} of $G$ is a
+connected reduced algebraic subgroup $H\subseteq\Ga^n$ with $a\cdot H\subseteq
+H$ for all $a\in A$; the zero subgroup is allowed.  A point of $G$ is torsion
+if all its coordinates are.
+
+\begin{definition}
+\label{def:atypical}
+Let $G$ be a product of Drinfeld modules over an algebraically closed field.
+A \emph{standard special subvariety} of $G$ is a set $x+H$ with $x$ torsion and
+$H$ a connected submodule.  For an irreducible closed subvariety $X\subseteq G$,
+an irreducible closed $W\subseteq X$ is \emph{atypical} if it is an irreducible
+component of $X\cap S$ for a standard special $S$ with
+\[
+  \dim W>\dim X+\dim S-\dim G .
+\]
+It is \emph{maximal atypical} if no atypical subvariety of $X$ strictly
+contains it.  We say that \emph{standard Zilber--Pink holds for $G$} if every
+irreducible closed subvariety of $G$ has only finitely many maximal atypical
+subvarieties.
+\end{definition}
+
+Dimensions are those of varieties over the algebraically closed base field;
+a variety is irreducible if it is geometrically irreducible.  The degree of a
+subvariety of $\Aff^g$ is its degree as a subvariety of $\mathbb P^g$ after
+the standard embedding.
+
+%
+\section{André--Oort with inseparable CM fields}
+\label{sec:ao}
+
+%
+%
+%
+
+\subsection{Setting}
+\label{subsec:ao-setting}
+
+Let $F$ be a global function field whose field of constants is the finite
+field $\Fq$, of characteristic $p$.  Fix a place $\infty$ of $F$, let
+$A\subset F$ be the ring of elements regular away from $\infty$, let
+$F_\infty$ be the completion and let $\Ci$ be the completion of an algebraic
+closure of $F_\infty$.  We regard $F$, and every finite extension of $F$ that
+we use, as a subfield of $\Ci$.  For a finite place $v$ of $F$ let $F_v$ be
+the completion, $O_v$ its valuation ring, $\pi_v$ a uniformizer and $Q_v$ the
+cardinality of the residue field.  Let $\Af$ be the ring of finite adeles of
+$F$ and $\widehat A=\prod_vO_v$.
+
+A finite extension $E/F$ is \emph{imaginary} if $E\otimes_FF_\infty$ is a
+field, that is, if exactly one place of $E$ lies above $\infty$; since
+$F_\infty/F$ is separable, $E\otimes_FF_\infty$ is always reduced.
+Separability of $E$ over $F$ is not assumed.
+
+All Drinfeld $A$-modules in this section are over $\Ci$, of generic
+characteristic, with $\iota$ the inclusion $A\subset\Ci$.  An \emph{$A$-lattice}
+of rank $r$ is a discrete finitely generated $A$-submodule $\Lambda\subset\Ci$
+of rank $r$.  For a full $O_v$-lattice $\Lambda_v$ in an $r$-dimensional
+$F_v$-vector space $V$ and $g\in\GL(V)$ there is a basis $e_1,\dots,e_r$ of
+$\Lambda_v$ and integers $d_1\le\cdots\le d_r$ with $g\Lambda_v=\bigoplus_i
+\pi_v^{d_i}O_ve_i$.  The vector $d_{\Lambda_v}(g)=(d_1,\dots,d_r)$ is the
+\emph{type} of $g$ relative to $\Lambda_v$; it is \emph{central} if all $d_i$
+are equal, and $\sum_id_i=v(\det g)$.  For $d=(d_1,\dots,d_r)$ put
+$d^*=(-d_r,\dots,-d_1)$, the type of $g^{-1}$.  Let
+\[
+  \mathsf D_r=\{d\in\mathbb Z^r:\ d_1\le\cdots\le d_r,\ d\text{ non-central},\
+  |d_i|\le r-1\text{ for all }i\},
+\]
+a finite set stable under $d\mapsto d^*$.
+
+\subsection{Drinfeld modular varieties}
+
+\begin{citedthm}[Uniformization; Drinfeld \cite{Dri74}, see \cite{Gos96}]
+\label{thm:U}
+Drinfeld $A$-modules of rank $r$ over $\Ci$, up to isomorphism, correspond to
+$A$-lattices of rank $r$ in $\Ci$, up to homothety by $\Ci^\times$.  If
+$\phi\leftrightarrow\Lambda$, then $\End(\phi)$ is the ring $\{c\in\Ci:
+c\Lambda\subseteq\Lambda\}$; $E_\phi=\End(\phi)\otimes_AF$ is an imaginary
+field extension of $F$ of degree dividing $r$; and isogenies $\phi\to\phi'$
+correspond to inclusions $c\Lambda\subseteq\Lambda'$ with $c\in\Ci^\times$.
+\end{citedthm}
+%
+
+A point is a \emph{CM point} if $[E_\phi:F]=r$; then $E_\phi$ is its
+\emph{CM field}, and after a homothety $\Lambda\subset E_\phi$.
+
+For a compact open subgroup $\cK\subseteq\GL_r(\Af)$ let $M^r_\cK$ be the
+Drinfeld modular variety of rank $r$ and level $\cK$
+\cite{Dri74,Pin13}: a variety over $F$ whose $\Ci$-points classify rank-$r$
+Drinfeld $A$-modules with a level-$\cK$ structure, with
+\begin{equation}
+\label{eq:adelic-unif}
+  M^r_\cK(\Ci)=\GL_r(F)\backslash\bigl(\Om^r\times\GL_r(\Af)/\cK\bigr),
+\end{equation}
+where $\Om^r\subset\mathbb P^{r-1}(\Ci)$ is the complement of the
+$F_\infty$-rational hyperplanes.  The level $\cK$ is \emph{fine} if the moduli
+problem is representable; every $\cK$ contains a fine open subgroup of finite
+index.  For $g\in\GL_r(\Af)$ the Hecke correspondence is
+\[
+  T_g([z,h])=\{[z,hug]:\ u\in\cK\}.
+\]
+For a finite place $v$ with $\cK=\cK^{(v)}\times\GL_r(O_v)$ and a type $d$ we
+write $T_{v,d}=T_g$ with $g=\diag(\pi_v^{d_1},\dots,\pi_v^{d_r})$ at $v$ and
+$1$ elsewhere.
+
+\begin{citedthm}[The modular description]
+\label{thm:MI}
+See \cite{Dri74,Bre12,Hub13,Pin13}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The Hecke correspondences $T_g$ are finite correspondences defined over
+$F$; images of closed subvarieties are closed, and $y\in T_g(x)$ if and only
+if $x\in T_{g^{-1}}(y)$.
+\item Let $v$ be as above and let $x$ be the point of a lattice $\Lambda$ with
+a level structure.  The points of $T_{v,d}(x)$ are those of the lattices
+$\Lambda'\subset\Lambda\otimes_AF$ that agree with $\Lambda$ at every finite
+place $w\neq v$, with the induced level structure, and whose completion
+$\Lambda'_v$ is $g\Lambda_v$ for some $g$ of type $d$ or $d^*$ relative to
+$\Lambda_v$, the choice between $d$ and $d^*$ depending only on the
+normalization of~\eqref{eq:adelic-unif}.
+\item For fine $\cK$, the fibre of the correspondence space of $T_g$ over the
+generic point of an irreducible subvariety $Z$ defined over a field $L$ is
+the set $\cK/(\cK\cap g\cK g^{-1})$, on which $\Gal(L(Z)^{\rm sep}/L(Z))$ acts
+through the image of its adelic Galois representation on the generic Drinfeld
+module, by left multiplication.
+\item Restriction of coefficients from the integral closure $A'$ of $A$ in an
+imaginary extension $F'/F$ of degree $e\mid r$ defines finite morphisms from
+Drinfeld modular varieties of rank $r/e$ for $A'$ to $M^r_{\cK}$, after
+shrinking levels.  If the generic Drinfeld module of an irreducible
+$Z\subseteq M^r_\cK$ has endomorphism field $F'$ over $\overline{L(Z)}$, then,
+after passing to a finer level and applying a Hecke correspondence, $Z$ is the
+image of an irreducible subvariety $Z'$ of a Drinfeld modular variety of
+rank $r/e$ for $A'$, whose generic Drinfeld module has endomorphism ring
+$A'$ over the algebraic closure; isogenies preserve endomorphism fields, so
+CM points of $Z$ lift to CM points of $Z'$.
+\end{enumerate}
+\end{citedthm}
+%
+%
+%
+%
+%
+%
+%
+
+\begin{definition}[Special subvarieties, after Breuer and Pink]
+\label{def:special}
+A \emph{special subvariety} of $M^r_\cK$ is an irreducible component of the
+image under a Hecke correspondence $T_g$ of the image of a Drinfeld modular
+variety of rank $r/e$ attached to an imaginary extension $F'/F$ of degree
+$e\mid r$, under restriction of coefficients as in
+Theorem~\ref{thm:MI}\,(iv).  The extension $F'/F$ may be inseparable.  Its
+dimension is $r/e-1$; the special points are the CM points, and the irreducible
+components of $M^r_\cK$ are special.
+\end{definition}
+%
+
+An irreducible subvariety $Z\subseteq M^r_\cK$ is \emph{Hodge-generic} if the
+generic Drinfeld module over $Z$ has endomorphism ring $A$ over an algebraic
+closure of the function field of $Z$.
+
+\begin{citedthm}[Adelic openness; Pink and Rütsche \cite{PR09}]
+\label{thm:O}
+Let $\phi$ be a Drinfeld $A$-module of rank $r$ in generic characteristic over
+a finitely generated field $K$ with $\End_{\overline K}(\phi)=A$.  Then the
+image of $\Gal(K^{\rm sep}/K)$ in $\GL_r(\Af)$ is open.
+\end{citedthm}
+%
+
+\begin{citedthm}[CM reciprocity; Drinfeld \cite{Dri74}, Hayes \cite{Hay79}]
+\label{thm:CM}
+Let $E\subset\Ci$ be an imaginary extension of $F$ of degree $r$, let $B$ be
+the integral closure of $A$ in $E$, let $I\subset E$ be a fractional
+$B$-ideal and let $\phi^I$ be the Drinfeld module of $I$, which is defined
+over $\overline F$.  Let $a\in(E\otimes_F\Af)^\times$ and let
+$\sigma\in\Aut(\overline F/E)$ restrict to the Artin symbol of $a$ on the
+maximal abelian extension of $E$.  Then there is an isomorphism
+$\xi\colon\sigma(\phi^I)\to\phi^{a^{-1}I}$ with
+$\xi(\sigma(e_I(z)))=e_{a^{-1}I}(a^{-1}z)$ for all $z\in E\otimes_F\Af/\widehat
+I=E/I$.  Here $a^{-1}I=E\cap a^{-1}\widehat I$, and the Artin map is normalized
+so that uniformizers correspond to arithmetic Frobenius elements.
+\end{citedthm}
+%
+%
+%
+%
+
+\begin{citedthm}[Hubschmid \cite{Hub13}]
+\label{thm:HS}
+Let $Z\subseteq M^r_\cK$ be an irreducible subvariety containing a
+Zariski-dense set of CM points whose CM fields are separable over $F$.  Then
+$Z$ is a special subvariety.  This holds for every global function field $F$
+with finite field of constants, every place $\infty$ and every level.
+\end{citedthm}
+%
+%
+%
+%
+%
+
+\subsection{Local lemmas}
+
+\begin{lemma}[A bounded non-central displacement]
+\label{lem:displacement}
+Let $E/F$ be a finite extension of degree $r$, let $v$ be a finite place of
+$F$ with $Q_v>2$, write $E\otimes_FF_v=\prod_{\lambda\mid v}E_\lambda$, and
+let $\Lambda_v$ be any full $O_v$-lattice in $E\otimes_FF_v$.  Suppose that
+some $\lambda\mid v$ has residue degree $f_\lambda$ over $F_v$ with
+$0<f_\lambda<r$.  Then there is $a\in(E\otimes_FF_v)^\times$ whose
+multiplication operator has a non-central type relative to $\Lambda_v$ with
+all entries in $[-1,r-1]$.
+\end{lemma}
+%
+
+The lattice $\Lambda_v$ need not be stable under the maximal order of
+$E\otimes_FF_v$, and the bound does not depend on $E$, $\lambda$ or
+$\Lambda_v$.
+
+\begin{proof}
+Let $\delta_\lambda$ be a uniformizer of $E_\lambda$ and let
+$\delta\in\prod_\mu E_\mu$ have component $\delta_\lambda$ at $\lambda$ and $1$
+at every other $\mu\mid v$.  The determinant of multiplication by $\delta$ is
+$N_{E_\lambda/F_v}(\delta_\lambda)$, of valuation $f_\lambda$.
+
+If $\delta\Lambda_v\subseteq\Lambda_v$, the type of $\delta$ has non-negative
+entries with sum $f_\lambda$.  Since $0<f_\lambda<r$ they are not all equal,
+and each is at most $f_\lambda\le r-1$; take $a=\delta$.
+
+Otherwise let $m\ge0$ be the largest integer with
+$\pi_v^m\delta\Lambda_v\not\subseteq\Lambda_v$; it exists because
+$\pi_v^n\delta\Lambda_v\subseteq\Lambda_v$ for large $n$.  Then
+$\pi_v^m\delta\Lambda_v\subseteq\pi_v^{-1}\Lambda_v$.  Choose $c\in O_v^\times$,
+with residue different from $-1$ if $m=0$; this is possible because $Q_v>2$.
+Put $a=1+c\pi_v^m\delta$.  At $\lambda$ the component of $a$ is
+$1+c\pi_v^m\delta_\lambda$ with $\delta_\lambda$ of positive valuation; at
+$\mu\neq\lambda$ it is $1+c\pi_v^m$, which is a unit if $m>0$ and has residue
+$1+\bar c\neq0$ if $m=0$.  Hence $a$ is a unit of $\prod_\mu O_{E_\mu}$ and
+$v(\det a)=0$.  Moreover $a\Lambda_v\subseteq\Lambda_v+\pi_v^m\delta\Lambda_v
+\subseteq\pi_v^{-1}\Lambda_v$, and $a\Lambda_v\not\subseteq\Lambda_v$, since
+otherwise $c\pi_v^m\delta\Lambda_v=(a-1)\Lambda_v\subseteq\Lambda_v$.  The type of
+$a$ therefore has entries at least $-1$, at least one of them negative, with
+sum $0$.  It is not central, and its largest entry is minus the sum of the
+others, hence at most $r-1$.
+\end{proof}
+
+\begin{lemma}[Inseparability gives a short residue degree at every place]
+\label{lem:insep-local}
+If $E/F$ is finite of degree $r$ and inseparable, then for every finite place
+$v$ of $F$ and every place $\lambda\mid v$ of $E$ the residue degree satisfies
+$0<f_\lambda<r$.
+\end{lemma}
+%
+
+\begin{proof}
+Let $E_s$ be the separable closure of $F$ in $E$, so that $E/E_s$ is purely
+inseparable of degree $p^b>1$.  The field $E_s$ is a global function field, so
+its degree of imperfection is one: $[E_s:E_s^p]=p$.  Hence $E=E_s^{1/p^b}$, the
+only purely inseparable extension of $E_s$ of degree $p^b$.  Let $\lambda\mid v$
+and let $\mu$ be the place of $E_s$ below $\lambda$.  The completion
+$(E_s)_\mu$ is $k_\mu((s))$ with $k_\mu$ finite, hence perfect, so
+$E_\lambda=(E_s)_\mu^{1/p^b}=k_\mu((s^{1/p^b}))$: the extension
+$E_\lambda/(E_s)_\mu$ is totally ramified of degree $p^b$.  Ramification
+indices are multiplicative, so $p$ divides the ramification index $e_\lambda$
+of $E_\lambda/F_v$.  Since $F_v/F$ is separable, $E\otimes_FF_v=\prod_{\lambda\mid
+v}E_\lambda$, and since $F_v$ is complete with finite residue field,
+$[E_\lambda:F_v]=e_\lambda f_\lambda$; hence $\sum_{\lambda\mid
+v}e_\lambda f_\lambda=r$.  Therefore $f_\lambda\le r/p<r$, and
+$f_\lambda\ge1$.
+\end{proof}
+
+\begin{remark}
+\label{rem:p-divides-r}
+A CM field of degree $r$ is inseparable over $F$ only if $p$ divides
+$[E:E_s]$, which divides $r$.  For $p\nmid r$ every CM field is separable over
+$F$.
+\end{remark}
+
+\subsection{CM conjugates at a fixed place}
+
+\begin{proposition}
+\label{prop:cm-conj}
+Let $L\subset\Ci$ be a finite extension of $F$, let $L_s$ be the separable
+closure of $F$ in $L$, and let $v$ be a finite place of $F$ that splits
+completely in the Galois closure of $L_s/F$ and satisfies
+$\cK=\cK^{(v)}\times\GL_r(O_v)$.  Let $x\in M^r_\cK(\Ci)$ be a CM point with CM
+field $E$ and lattice $\Lambda\subset E$, and let
+$a\in(E\otimes_FF_v)^\times$, regarded as a finite idele of $E$ supported above
+$v$.  Then there is $\sigma\in\Aut(\overline F/L)$ with $\sigma(x)\in
+T_{v,d}(x)$ for some $d\in\{d_{\Lambda_v}(a^{-1}),d_{\Lambda_v}(a^{-1})^*\}$,
+where $\Lambda_v=\Lambda\otimes_AO_v$.  The order $\{c\in E:c\Lambda\subseteq
+\Lambda\}$ need not be maximal at $v$.
+\end{proposition}
+%
+
+\begin{proof}
+\emph{Step 1: the action of $a$.}  Let $B$ be the integral closure of $A$ in
+$E$ and choose a fractional $B$-ideal $I\subseteq\Lambda$; then $\Lambda/I$ is
+finite and $\phi^\Lambda$ is the quotient of $\phi^I$ by the finite submodule
+$e_I(\Lambda)$.  Let $\sigma\in\Aut(\overline F/E)$ restrict to the Artin symbol
+of $a$.  By Theorem~\ref{thm:CM}, $\xi$ maps $\sigma(e_I(\Lambda))$ to
+$e_{a^{-1}I}(a^{-1}\Lambda)$, so $\sigma(\phi^\Lambda)$ is isomorphic to the
+quotient of $\phi^{a^{-1}I}$ by $e_{a^{-1}I}(a^{-1}\Lambda)$, which is
+$\phi^{a^{-1}\Lambda}$, with $a^{-1}\Lambda=E\cap a^{-1}\widehat\Lambda$.  The same
+formula for torsion points transports the level structure by $a^{-1}$.  Since
+$a$ is supported above $v$, the lattice $a^{-1}\Lambda$ agrees with $\Lambda$
+at every finite place $w\neq v$, the level structure is unchanged away from
+$v$, and $(a^{-1}\Lambda)_v=a^{-1}\Lambda_v$.  By Theorem~\ref{thm:MI}\,(ii),
+$\sigma(x)\in T_{v,d}(x)$ with $d$ as stated.
+
+\emph{Step 2: a lift fixing $L$.}  It remains to choose $\sigma$ fixing $EL$,
+not only $E$.  Let $\lambda\mid v$ be a place of $E$.  Since $v$ splits
+completely in the Galois closure of $L_s/F$, every place of $EL_s$ above
+$\lambda$ has local degree one over $E_\lambda$, so the local Artin symbol of an
+idele supported above $v$ is trivial on $EL_s$.  Hence the Artin symbol of $a$
+is trivial on $E^{\rm ab}\cap EL_s$.  The extension $EL/EL_s$ is purely
+inseparable, so an element of $EL$ that is separable over $E$ lies in $EL_s$,
+and $E^{\rm ab}\cap EL=E^{\rm ab}\cap EL_s$.  Therefore the Artin symbol of $a$
+extends to an automorphism of $E^{\rm ab}\cdot EL$ trivial on $EL$, and further
+to $\sigma\in\Aut(\overline F/EL)\subseteq\Aut(\overline F/L)$.
+\end{proof}
+
+\subsection{Hecke rigidity at a fixed place}
+
+\begin{lemma}
+\label{lem:hecke-rigid}
+Let $\cK$ be fine and let $Z\subseteq M^r_\cK$ be an irreducible closed
+subvariety, defined over a finite extension $L$ of $F$ and Hodge-generic.
+There is a finite set $S$ of finite places of $F$ such that for every finite
+place $v\notin S$ with $\cK=\cK^{(v)}\times\GL_r(O_v)$ and every non-central
+type $d$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $T_{v,d}(Z)$ is irreducible over $L$ and has the dimension of $Z$;
+\item if $Z\subseteq T_{v,d}(Z)$, then $Z$ is an irreducible component of
+$M^r_\cK$.
+\end{enumerate}
+\end{lemma}
+%
+%
+%
+
+\begin{proof}
+(i) By Theorem~\ref{thm:O}, applied to the generic Drinfeld module over the
+finitely generated field $L(Z)$, the image $\Gamma$ of
+$\Gal(L(Z)^{\rm sep}/L(Z))$ in $\GL_r(\Af)$ is open; it is contained in $\cK$
+because the level structure is defined over $L(Z)$.  An open subgroup of
+$\GL_r(\Af)$ contains $\prod_{w\in S}U_w\times\prod_{w\notin S}\GL_r(O_w)$ for a
+finite set $S$ and open subgroups $U_w$.  For $v\notin S$ the group $\Gamma$
+contains $\GL_r(O_v)$, placed at $v$.  This group acts transitively on
+$\GL_r(O_v)/(\GL_r(O_v)\cap g\GL_r(O_v)g^{-1})$, which is the fibre in
+Theorem~\ref{thm:MI}\,(iii) for $g$ of type $d$ at $v$.  Hence the part of
+the correspondence space of $T_{v,d}$ above $Z$ is irreducible over $L$, and
+so is its image $T_{v,d}(Z)$, which is finite over $Z$ and has the same
+dimension.
+
+(ii) Suppose $Z\subseteq T_{v,d}(Z)$.  Both have the same dimension, so $Z$ is
+an irreducible component of $T_{v,d}(Z)$ over $\Ci$.  The components of the
+$L$-irreducible $T_{v,d}(Z)$ form one orbit under $\Aut(\overline F/L)$, and
+$Z$, being defined over $L$, is fixed; hence $T_{v,d}(Z)=Z$ and
+$T_{v,d}(y)\subseteq Z$ for every $y\in Z$.
+
+Let $\widetilde Z\subseteq\Om^r\times\GL_r(\Af)$ be the inverse image of $Z$
+under~\eqref{eq:adelic-unif}.  It is invariant under right multiplication by
+$\cK$, hence by $U=\GL_r(O_v)$ at $v$, and by the previous paragraph under right
+multiplication by $b=\diag(\pi_v^{d_1},\dots,\pi_v^{d_r})$ at $v$.  We show
+that it is invariant under right multiplication by $b^{-1}$ at $v$.  Let $w\in
+U$ be the permutation matrix of an $r$-cycle.  The product $c=\prod_{k=0}^{r-1}
+w^kbw^{-k}$ is the scalar $\pi_v^{\sum d_i}$, and $cb^{-1}=\prod_{k=1}^{r-1}
+w^kbw^{-k}$ lies in the semigroup generated by $U$ and $b$.  The centre
+$\Af^\times$ acts on $M^r_\cK(\Ci)$ through the finite group
+$F^\times\backslash\Af^\times/(\Af^\times\cap\cK)$, because $F^\times$ acts trivially on
+$\Om^r$ and the class group of $A$ is finite.  Hence $c^{-1}$ acts as a positive
+power of $c$, and $b^{-1}=c^{-1}(cb^{-1})$ acts on $M^r_\cK(\Ci)$ as an element
+of the semigroup.  So $\widetilde Z$ is invariant under the group generated by
+$U$ and $b$ at $v$.
+
+This group contains $\SL_r(F_v)$.  Indeed, choose $i\neq j$ with $d_i\neq d_j$.
+For the elementary matrix $u_{ij}(t)=1+te_{ij}$ one has
+$b^nu_{ij}(t)b^{-n}=u_{ij}(\pi_v^{n(d_i-d_j)}t)$, so conjugating $u_{ij}(O_v)\subset
+U$ by powers of $b$ and $b^{-1}$ gives $u_{ij}(F_v)$.  Conjugating by permutation
+matrices in $U$ gives every root subgroup $u_{kl}(F_v)$, and these generate
+$\SL_r(F_v)$.
+
+Fix $(z^0,h)\in\widetilde Z$ and use the chart $z_r=1$ of $\mathbb P^{r-1}$.
+Let $R\subset F$ be the set of $t\in F$ with $h_w^{-1}u_{ir}(t)h_w\in\cK_w$ for
+every finite place $w\neq v$ and every $i<r$.  It is a subgroup of $F$ defined
+by finitely many congruence conditions at finite places $w\neq v$ and by
+integrality at the others, so by strong approximation for the additive group
+\cite{Ros02}, applied with the place $v$ omitted, $R$ is dense in $F_\infty$.  For $t\in R$
+and $\gamma=u_{ir}(t)$, the pair $(\gamma z^0,h)$ is equivalent under
+$\GL_r(F)$ to $(z^0,\gamma^{-1}h)=(z^0,h\cdot h^{-1}\gamma^{-1}h)$, whose
+components at $w\neq v$ differ from those of $h$ by elements of $\cK_w$ and
+whose component at $v$ differs by an element of $\SL_r(F_v)$; hence $(\gamma
+z^0,h)\in\widetilde Z$.  The elementary matrices $u_{ir}(t)$, $i<r$, commute,
+and $u_{ir}(t)$ translates the $i$-th affine coordinate by $t$.  Therefore the
+closed analytic subvariety $\{z:(z,h)\in\widetilde Z\}$ of $\Om^r$ contains
+$z^0+(R\cap D)^{r-1}$ for a small disc $D\ni0$ of $F_\infty$.  Every analytic
+function on a polydisc around $z^0$ vanishing on this set vanishes
+identically, by the identity theorem in one variable applied successively in
+each coordinate, because $R\cap D$ accumulates at $0$.  Hence $\widetilde Z$
+contains an open subset of $\Om^r\times\{h\}$, so $\dim Z=r-1$ and $Z$ is an
+irreducible component of $M^r_\cK$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:intro-ao}}
+
+\begin{theorem}
+\label{thm:ao-hodge}
+Let $\cK$ be fine and let $Z\subseteq M^r_\cK$ be an irreducible closed
+subvariety that is Hodge-generic.  If the CM points of $Z$ whose CM fields are
+inseparable over $F$ are Zariski dense in $Z$, then $Z$ is an irreducible
+component of $M^r_\cK$.
+\end{theorem}
+%
+
+\begin{proof}
+CM points are defined over $\overline F$ (Theorem~\ref{thm:CM}), so $Z$, the
+Zariski closure of a set of such points, is defined over a finite extension
+$L\subset\Ci$ of $F$.  Let $S$ be as in Lemma~\ref{lem:hecke-rigid}.  By the
+Chebotarev density theorem \cite{Ros02} there is a finite place $v\notin S$ with
+$\cK=\cK^{(v)}\times\GL_r(O_v)$ and $Q_v>2$ that splits completely in the
+Galois closure of $L_s/F$; fix it.
+
+Let $x\in Z$ be a CM point with inseparable CM field $E$ and lattice
+$\Lambda\subset E$.  By Lemma~\ref{lem:insep-local} the hypothesis of
+Lemma~\ref{lem:displacement} holds at $v$, which gives
+$a\in(E\otimes_FF_v)^\times$ of non-central type relative to $\Lambda_v$ with
+entries in $[-1,r-1]$; the type of $a^{-1}$ is its $*$, with entries in
+$[-(r-1),1]$.  By Proposition~\ref{prop:cm-conj} there are $\sigma$ fixing $L$
+and $d\in\mathsf D_r$ with $\sigma(x)\in T_{v,d}(x)$.  Since $Z$ is defined over
+$L$, $\sigma(x)\in Z$, and by Theorem~\ref{thm:MI}\,(i), $x\in
+T_{v,d^*}(\sigma(x))\subseteq T_{v,d^*}(Z)$.  Thus every such $x$ lies in
+\[
+  \bigcup_{d\in\mathsf D_r}\bigl(Z\cap T_{v,d}(Z)\bigr),
+\]
+a finite union of closed subsets of $Z$, because $\mathsf D_r$ is finite and
+does not depend on $x$.  Since these points are dense in the irreducible $Z$,
+we get $Z\subseteq T_{v,d}(Z)$ for some $d\in\mathsf D_r$, and
+Lemma~\ref{lem:hecke-rigid}\,(ii) applies.
+\end{proof}
+
+No class-number lower bound, discriminant estimate or uniform openness over
+the varying CM points enters this argument.
+
+\begin{theorem}[André--Oort, inseparable CM fields allowed]
+\label{thm:ao}
+Let $F$ be a global function field with finite field of constants, $\infty$ a
+place of $F$, $r\ge1$ and $\cK\subseteq\GL_r(\Af)$ compact open.  The Zariski
+closure of any set of CM points of $M^r_\cK$ is a finite union of special
+subvarieties; the CM fields of the points, and the extensions $F'/F$ defining
+the special subvarieties, may be inseparable over $F$.
+\end{theorem}
+%
+%
+%
+%
+%
+%
+
+\begin{proof}
+Each irreducible component $Z$ of the Zariski closure of a set $\Sigma$ of CM
+points contains $Z\cap\Sigma$ as a dense subset, so it suffices to show that an
+irreducible $Z$ with a dense set of CM points is special.
+
+We may assume that $\cK$ is fine.  Indeed, let $\cK'\subseteq\cK$ be fine of
+finite index and let $\varpi\colon M^r_{\cK'}\to M^r_\cK$ be the projection,
+which is finite and surjective, maps CM points to CM points and special
+subvarieties to special subvarieties, and whose inverse image of a CM point
+consists of CM points.  Let $\Sigma'=\varpi^{-1}(\Sigma\cap Z)$.  Since
+$\varpi^{-1}(Z)$ has finitely many irreducible components, the closure of
+$\Sigma'$ in one of them, say $Z'$, maps onto $Z$; the CM points
+$\Sigma'\cap Z'$ are dense in an irreducible component of that closure which
+dominates $Z$.  If this component is special, so is its image $Z$.
+
+We argue by induction on $r$, for all $(F,A,\infty)$ simultaneously.  For
+$r=1$ the variety $M^1_\cK$ is finite, every point is a CM point, and every
+irreducible subvariety is a point, which is special.
+
+Let $r>1$.  If $Z$ is Hodge-generic, partition its dense set of CM points
+according to whether the CM field is separable or inseparable over $F$.
+Since $Z$ is irreducible, one of the two parts is dense.  In the first case
+$Z$ is special by Theorem~\ref{thm:HS}; in the second case $Z$ is an
+irreducible component of $M^r_\cK$ by Theorem~\ref{thm:ao-hodge}, and so
+special.
+
+If $Z$ is not Hodge-generic, the generic Drinfeld module over $Z$ has, over
+an algebraic closure of the function field, endomorphism field $F'$ of degree
+$e>1$ dividing $r$, and $F'/F$ is imaginary (Theorem~\ref{thm:U}).  By
+Theorem~\ref{thm:MI}\,(iv), after passing to a finer level and applying a
+Hecke correspondence, $Z$ is the image of an irreducible subvariety $Z'$ of
+a Drinfeld modular variety of rank $r/e<r$ for the integral closure $A'$ of
+$A$ in $F'$, and $Z'$ contains a dense set of CM points: the CM points of $Z$
+lift because isogenies preserve endomorphism fields, and finiteness of the
+maps lets us choose an irreducible component dominating $Z$ in which the
+lifts are dense, as in the reduction to fine level.  The field $F'$ is a global
+function field with finite field of constants, $\infty$ has a unique place
+$\infty'$ above it, and $A'$ is the ring of elements of $F'$ regular away from
+$\infty'$.  By the induction hypothesis for $(F',A',\infty')$ and rank $r/e$,
+$Z'$ is special; separability of the CM fields is now measured over $F'$,
+and Theorem~\ref{thm:HS} is used over $F'$.  The image of a special
+subvariety for $A'$ under restriction of coefficients to $A$ and a Hecke
+correspondence is special for $A$, because restriction of coefficients is
+transitive.  Hence $Z$ is special.
+\end{proof}
+
+%
+\section{A uniform Bogomolov theorem}
+\label{sec:bog}
+
+%
+%
+%
+%
+%
+%
+
+Throughout this section $A=\Fq[T]$, $p$ is the characteristic, and
+$\phi$ is a Drinfeld $A$-module of rank $r$ with $\phi_T=\theta+g_1\tau+\cdots
++g_r\tau^r$.  Put $Q=q^r=p^a$.
+
+\subsection{Heights}
+\label{subsec:heights}
+
+A \emph{product-formula field} is a field $K$ with a family $M_K$ of
+non-archimedean absolute values $|\cdot|_v$ and weights $w_v>0$ such that for
+every $b\in K^\times$ only finitely many $v$ have $|b|_v\neq1$ and
+$\sum_vw_v\log|b|_v=0$.  The structure extends to every finite extension of
+$K$, with normalized weights, and gives an absolute height
+\[
+  h(b)=\sum_vw_v\log^+|b|_v\qquad(b\in\overline K)
+\]
+that does not depend on the finite extension in which it is computed
+\cite[\S\S1.3--1.4]{BG06}.  %
+For each place we fix a completion $\Om_v$ of an algebraic closure; local
+computations at $v$ take place in $\Om_v$, and an expression $\sum_vw_v(\cdots)$
+over finitely many algebraic elements is computed in a common finite
+extension.  Examples are global function fields, and finitely generated
+fields over $\Fq$ with the height attached to an ample class on a normal
+projective model.  Elements of $\overline{\mathbb F}_q$ have height $0$.
+
+In this section $K$ is a product-formula field, $\theta\in K$, $h(\theta)>0$,
+and $\phi$ is defined over $\overline K$.  Since $h(\theta)>0$, $\theta$ is
+transcendental over $\Fq$, so $\phi$ has generic characteristic.
+
+\emph{Normalization.}  Choose $u\in\overline K$ with $u^{Q-1}=g_r$ and replace
+$\phi$ by $u\phi u^{-1}$, that is, $x\mapsto ux$ on every coordinate.  This
+preserves degrees of subvarieties, translates of algebraic subgroups,
+connected $\phi$-submodules and canonical heights (Lemma~\ref{lem:height-facts}),
+and makes $P:=\phi_T$ monic:
+\[
+  P(Z)=Z^Q+\sum_{i=0}^{r-1}c_iZ^{q^i},\qquad c_0=\theta .
+\]
+We assume this from now on and write $P_j$ for the $j$-fold composite.  Put
+\begin{equation}
+\label{eq:Hphi}
+  s_v=\max\Bigl(0,\ \max_{0\le i<r,\ c_i\neq0}\frac{\log|c_i|_v}{Q-q^i}\Bigr),
+  \qquad R_v=e^{s_v},\qquad H(\phi)=\sum_vw_vs_v .
+\end{equation}
+Two choices of $u$ differ by a root of unity, so $H(\phi)$ is well defined.
+Since $\log^+|\theta|_v\le(Q-1)s_v$,
+\begin{equation}
+\label{eq:h-theta}
+  h(\theta)\le(Q-1)H(\phi),\qquad\text{in particular } H(\phi)>0 .
+\end{equation}
+We write $H=H(\phi)$.  For $x\in\overline K$ and a place $v$ let
+\[
+  \lambda_v(x)=\lim_{j\to\infty}Q^{-j}\log^+|P_j(x)|_v,\qquad
+  \hh_\phi(x)=\sum_vw_v\lambda_v(x),
+\]
+and for $x=(x_1,\dots,x_g)\in\Ga^g(\overline K)$ put
+$\hh_\phi(x)=\max_i\hh_\phi(x_i)$, the coordinatewise maximum.
+
+\begin{lemma}
+\label{lem:height-facts}
+The limit $\lambda_v(x)$ exists, and for $x,y\in\overline K$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $|x|_v>R_v$ then $|P(x)|_v=|x|_v^Q$ and $\lambda_v(x)=\log|x|_v$;
+\item if $|x|_v\le\rho$ with $\rho\ge R_v$ then $|P(x)|_v\le\rho^Q$; hence
+$|x|_v\le R_v$ implies $|P_j(x)|_v\le R_v^{Q^j}$ for all $j$;
+\item $\lambda_v(P_j(x))=Q^j\lambda_v(x)$ and $\log^+|P_j(x)|_v\le
+s_v+Q^j\lambda_v(x)$;
+\item $|\log^+|x|_v-\lambda_v(x)|\le s_v$, hence $|h(x)-\hh_\phi(x)|\le H$;
+\item $\lambda_v(x+y)\le\max(\lambda_v(x),\lambda_v(y))$ and $\lambda_v(\alpha x)=
+\lambda_v(x)$ for $\alpha\in\Fq^\times$;
+\item torsion points have $\lambda_v=0$ at every place, so $\hh_\phi$ is
+invariant under translation by torsion points, on $\Ga$ and on $\Ga^g$.
+\end{enumerate}
+Moreover $\hh_\phi$ is unchanged by the normalization $x\mapsto ux$.
+\end{lemma}
+
+\begin{proof}
+(a) For $|x|_v>R_v$ and $i<r$, $|c_ix^{q^i}|_v\le R_v^{Q-q^i}|x|_v^{q^i}<|x|_v^Q$, so the
+leading term dominates; then $|P(x)|_v>R_v^Q\ge R_v$ and by induction
+$\log|P_j(x)|_v=Q^j\log|x|_v$.  (b) For $i<r$,
+$|c_i|_v\rho^{q^i}\le R_v^{Q-q^i}\rho^{q^i}\le\rho^Q$.  The existence of the limit
+follows: if $|P_{j_0}(x)|_v>R_v$ for some $j_0$, then by (a)
+$Q^{-j}\log|P_j(x)|_v$ is constant for $j\ge j_0$; otherwise $\log^+|P_j(x)|_v\le
+s_v$ for all $j$ and the limit is $0$.  (c) The first assertion is immediate;
+for the second, either $|P_j(x)|_v>R_v$ and (a) applies, or the left side is at
+most $s_v$.  (d) If $|x|_v>R_v$ both sides agree by (a); otherwise both
+$\log^+|x|_v$ and, by (b), $\lambda_v(x)$ lie in $[0,s_v]$.  Summing over $v$ gives
+the height comparison.  (e) $P_j$ is $\Fq$-linear.  (f) A torsion point has a
+finite forward orbit under $P$, hence bounded $|P_j(x)|_v$.  Translation
+invariance follows from (e) applied to $x+t$ and $(x+t)-t$.  Finally, if
+$\phi'=u\phi u^{-1}$ then $\phi'_{T^j}(ux)=u\phi_{T^j}(x)$, and the term
+$\log|u|_v$ disappears in the limit.
+\end{proof}
+
+For a subvariety $X\subseteq\Ga^g$ and $\eta\ge0$ put
+\[
+  S_\eta(X)=\{x\in X(\overline K):\ \hh_\phi(x)\le\eta\}.
+\]
+
+\subsection{Statement}
+
+\begin{theorem}[Uniform Bogomolov]
+\label{thm:bog}
+Fix $q$, $r$, $g$ and $\Delta$.  There are $\varepsilon_0>0$ and $N_0$,
+depending only on $q,r,g,\Delta$, with the following property.  Let $K$ be a
+product-formula field, $\theta\in K$ with $h(\theta)>0$, and $\phi$ a Drinfeld
+$\Fq[T]$-module of rank $r$ over $\overline K$ with $\phi_T'(0)=\theta$.  For every
+geometrically irreducible subvariety $X\subseteq\Ga^g$ over $\overline K$ of
+degree at most $\Delta$,
+\[
+  \overline{S_{\varepsilon_0H(\phi)}(X)}=\bigcup_{\nu=1}^m(z_\nu+V_\nu),
+  \qquad\sum_{\nu=1}^m\deg V_\nu\le N_0,
+\]
+where each $V_\nu$ is a connected $\phi$-submodule of $\Ga^g$ (possibly zero,
+of degree $1$), each $z_\nu+V_\nu$ is contained in $X$, and each $z_\nu$ lies in
+$S_{\varepsilon_0H(\phi)}(X)$.
+\end{theorem}
+%
+%
+%
+%
+%
+%
+
+\begin{corollary}[Absolute threshold]
+\label{cor:bog-absolute}
+In the situation of Theorem~\ref{thm:bog}, assume $h(\theta)=1$.  Then the
+same conclusion holds with the threshold $\varepsilon_0H(\phi)$ replaced by
+$\varepsilon_0/(Q-1)$, with the same $N_0$.
+\end{corollary}
+%
+%
+
+\begin{corollary}
+\label{cor:bog-consequences}
+In the situation of Theorem~\ref{thm:bog}, put $S=S_{\varepsilon_0H(\phi)}(X)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $X$ is not a translate of a connected $\phi$-submodule by any point,
+$S$ is not Zariski dense in $X$.
+\item Let $X^{\rm free}$ be the complement in $X$ of the union of all $z+V\subseteq
+X$ with $V$ a connected $\phi$-submodule of positive dimension and $z$
+arbitrary.  Then $\#(S\cap X^{\rm free})\le N_0$.
+\end{enumerate}
+\end{corollary}
+%
+
+\begin{example}[Torsion translates do not suffice]
+\label{ex:translate}
+Let $K=\Fq(T)$ with its usual height, $\theta=T$, and $\phi_T=TZ+Z^Q$.  The
+point $a=T^2$ satisfies $\deg_TP_j(a)=2Q^j$, so $\hh_\phi(a)=2$ and $a$ is not
+torsion.  Choose $b_n$ with $P_n(b_n)=a$; then $\hh_\phi(b_n)=2Q^{-n}$.  The
+line $X_n=\{b_n\}\times\Ga\subseteq\Ga^2$ has degree one and contains no torsion
+point, so it is not a torsion translate of a connected submodule, but it
+contains the Zariski-dense set $\{(b_n,t):t\in\phi_{\rm tor}\}$ of points of
+height $2Q^{-n}$.  Hence for every $\varepsilon>0$ some $X_n$ of degree one,
+not a torsion translate, has a Zariski-dense set of points of height at most
+$\varepsilon$.  The module is fixed.
+\end{example}
+%
+
+\begin{example}[Contained submodules must be removed for counting]
+\label{ex:count}
+The hypersurface $X=\{(x,y,z):z=x^{p+1}\}\subseteq\Ga^3$ is irreducible of
+degree $p+1$ and contains the origin, but it is not a subgroup, since
+$(x+x')^{p+1}-x^{p+1}-x'^{p+1}=x^px'+xx'^p\neq0$.  It contains the connected
+$\phi$-submodule $\{0\}\times\Ga\times\{0\}$ and hence infinitely many torsion
+points.  So no bound on $\#S_\eta(X)$ can hold for all varieties that are not
+translates of submodules; Corollary~\ref{cor:bog-consequences}\,(ii) counts
+only points off the contained translates.
+\end{example}
+%
+
+\begin{corollary}[Fixed module]
+\label{cor:fixed}
+Assume moreover that $K$ has the Northcott property: for all $d$ and $B$ the
+set of $x\in\overline K$ with $[K(x):K]\le d$ and $h(x)\le B$ is finite.  Fix
+$\phi$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $X=x_0+V$ with $V$ a connected $\phi$-submodule and $X$ contains no
+torsion point, then $\inf_{x\in X}\hh_\phi(x)>0$.
+\item If $X\subseteq\Ga^g$ is irreducible and not a torsion translate of a
+connected $\phi$-submodule, there is $\eta>0$ with $S_\eta(X)$ not Zariski dense
+in $X$.
+\end{enumerate}
+\end{corollary}
+%
+%
+%
+%
+%
+
+\subsection{Reduction to one uniform cut}
+
+Call $X\subseteq\Ga^g$ an \emph{additive coset} if it is a translate of a
+connected algebraic subgroup, and a \emph{$\phi$-coset} if it is a translate of
+a connected $\phi$-submodule; the translating point is arbitrary.
+
+\begin{proposition}[One uniform cut]
+\label{prop:cut}
+For fixed $q,r,g,\Delta$ there are $\delta>0$ and an integer $B$ such that for
+every $K$, $\phi$ as in Theorem~\ref{thm:bog} and every irreducible
+$X\subseteq\Ga^g$ of degree at most $\Delta$ that is not a $\phi$-coset,
+\[
+  \{x\in X:\ \hh_\phi(x)\le\delta H(\phi)\}\subseteq\{F=0\}
+\]
+for a polynomial $F$ of degree at most $B$ that does not vanish identically
+on $X$.
+\end{proposition}
+%
+
+The proposition follows from Proposition~\ref{prop:nonadditive} (for $X$ not
+an additive coset) and Proposition~\ref{prop:additive} (for an additive coset
+that is not a $\phi$-coset), taking the minimum of the two $\delta$ and the
+maximum of the two $B$.  Both are proved by contradiction.  If one of them
+fails, there are, for $\nu=1,2,\dots$, product-formula fields $K_\nu$, modules
+$\phi_\nu$ of rank $r$, with $H_\nu=H(\phi_\nu)$, and irreducible $X_\nu$ of
+degree at most $\Delta$ in the relevant class, such that
+\begin{equation}
+\label{eq:Snu}
+  S_\nu=\{x\in X_\nu:\ \hh_{\phi_\nu}(x)\le H_\nu/\nu\}
+\end{equation}
+is \emph{bounded-degree generic}: every polynomial of degree at most $\nu$ that
+vanishes on $S_\nu$ vanishes on $X_\nu$.  We fix such a sequence; passing to
+subsequences, we keep fixed any finitely many discrete invariants
+($\dim X_\nu$, degrees of auxiliary equations) that take finitely many values.
+A sequence of elements $x_\nu\in\overline{K_\nu}$ is \emph{small} if
+$\hh_{\phi_\nu}(x_\nu)=o(H_\nu)$ and \emph{bounded} if $h(x_\nu)=O(H_\nu)$; all
+implied constants depend only on $q,r,g,\Delta$ and on finitely many auxiliary
+integers fixed in advance, never on $\nu$.
+
+\subsection{Inverse images of discs}
+
+Fix a place $v$ with $s=s_v>0$ and drop $v$ from the notation.  Let
+\[
+  f(t)=\max_{0\le i\le r}\bigl(\log|c_i|+q^it\bigr)\qquad(c_r=1,\ c_i\neq0),
+\]
+an increasing piecewise-linear bijection of $\mathbb R$ with slopes in
+$[1,Q]$, and put $t_n=f^{-n}(s)$.  For $n\ge0$ let
+\[
+  E_n=\{z\in\Om_v:\ |P_n(z)|\le R\},\qquad W_n=\ker P_n .
+\]
+Since $P_n'=\theta^n\neq0$, $W_n$ is an $\Fq$-vector space with $Q^n$ elements.
+
+\begin{lemma}
+\label{lem:discs}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The supremum of $|P_j|$ on the closed disc $\overline D(0,e^t)$ is
+$e^{f^{\circ j}(t)}$.
+\item $E_n=\bigcup_{w\in W_n}\overline D(w,e^{t_n})$.  The distinct discs in this
+union are the cosets of $\overline D(0,e^{t_n})$ in the group $E_n$; let $M_n$ be
+their number.  Then $q^n\le M_n\le Q^n$, and the quotient
+$G_n=E_n/\overline D(0,e^{t_n})$ is an $\Fq$-vector space of order $M_n$.
+\item If $z\notin E_n$ then $\lambda(z)>Q^{-n}s$.
+\item $t_2\le-s/Q$.
+\item $s=t_0>t_1>t_2>\cdots$, and $f(s)=Qs$.
+\end{enumerate}
+\end{lemma}
+%
+
+\begin{proof}
+(e) Let $i_0<r$ attain the maximum in the definition of $s$.  Then $f(s)=Qs$,
+since every term is at most $(Q-q^i)s+q^is$ and the term $i=r$ equals $Qs$.
+Since $Qs>s$, $t_1<t_0$, and inductively $t_{n+1}=f^{-1}(t_n)<f^{-1}(t_{n-1})=t_n$.
+
+(a) The supremum of a polynomial on a closed disc over the algebraically
+closed complete field $\Om_v$ is its Gauss norm, and a polynomial maps a closed
+disc onto a closed disc; for $P$ the Gauss norm on $\overline D(0,e^t)$ is
+$e^{f(t)}$, and induction gives the claim.
+
+(b) Since $P_n$ is monic with simple roots $W_n$, and $P_n(Z+w)=P_n(Z)$ for
+$w\in W_n$, for $z\in\Om_v$ and a nearest root $w$ we have
+$|P_n(z)|=\prod_{w'}\max(|z-w|,|w-w'|)$, which is the supremum of $|P_n|$ on
+$\overline D(0,|z-w|)$, that is $e^{f^{\circ n}(\log|z-w|)}$ by (a).  As $f$ is
+increasing, $z\in E_n$ if and only if $|z-w|\le e^{t_n}$.  The discs
+$\overline D(w,e^{t_n})$ are cosets of $\overline D(0,e^{t_n})$, and $E_n$ is a
+group, stable under $\Fq$.  Each disc contains $Q^n/M_n$ roots, and this
+number is the right derivative of $t\mapsto f^{\circ n}(t)=\sum_{w'}\max(t,\log|w'|)$
+at $t_n$.  By the chain rule it is the product of the right derivatives of
+$f$ at $t_n,\dots,t_1$, all of which are $<s$ by (e).  For $t<s$,
+$\log|c_{i_0}|+q^{i_0}t-Qt=(Q-q^{i_0})(s-t)>0$, so the term of slope $Q$ is not
+maximal just to the right of $t$ and the right derivative is at most $q^{r-1}$.
+Hence $Q^n/M_n\le q^{(r-1)n}$ and $M_n\ge q^n$; trivially $M_n\le Q^n$.
+
+(c) If $|P_n(z)|>R$, then by Lemma~\ref{lem:height-facts}(a),(c)
+$Q^n\lambda(z)=\lambda(P_n(z))=\log|P_n(z)|>s$.
+
+(d) $f(0)\ge\log|c_{i_0}|=(Q-q^{i_0})s\ge s$, so $t_1\le0$.  Since $f(t_2)=t_1\le0<
+f(0)$, $t_2<0$, and since $f$ has slopes at most $Q$,
+$f(0)-f(t_2)\le-Qt_2$; the left side is at least $s-t_1\ge s$.
+\end{proof}
+
+\subsection{Tate division on one cell}
+
+For $N\ge1$ put $D=Q^N$, and for $0\le j<D$ with base-$Q$ digits
+$j=\sum_{\ell<N}e_\ell Q^\ell$ put
+\begin{equation}
+\label{eq:digit}
+  U_j(Z)=\prod_{\ell=0}^{N-1}P_\ell(Z)^{e_\ell}.
+\end{equation}
+These are monic of degrees $0,1,\dots,D-1$, a triangular basis of the
+polynomials of degree $<D$ with respect to the monomials, with determinant
+one.  By Lemma~\ref{lem:height-facts}(c), at every place
+\begin{equation}
+\label{eq:Uj-bound}
+  \log|U_j(z)|\le(Q-1)Ns+D\lambda(z).
+\end{equation}
+
+\begin{lemma}
+\label{lem:tate}
+Fix a place with $s>0$, an integer $n\ge1$ and $0<\eta<1$.  Let $b\ge1$ with
+$Q^{-b}\le\eta/8$, let $N\ge n+b$ with $Q^{n+b}\le(\eta/2)Q^N$, and put
+$\kappa=\eta/(4Q^n)$.  For every component disc $B$ of $E_n$ there is an
+integer $m_B\le(1+\eta)D/M_n$ and, for each $j<D$, a polynomial $R_{j,B}$ of
+degree $<m_B$ such that
+\[
+  |U_j(z)-R_{j,B}(z)|\le\exp\bigl(((Q-1)N-\kappa D)s\bigr)
+  \qquad(z\in B\cap E_N).
+\]
+The conditions on $b$ and $N$ depend only on $n$, $\eta$ and $Q$.
+\end{lemma}
+%
+
+\begin{proof}
+For $\ell<n$, $|P_\ell|\le R$ on $B\subseteq E_n\subseteq E_\ell$, and for $\ell\ge
+n$ the supremum of $|P_\ell|$ on $B$ is $R^{Q^{\ell-n}}$, because $P_n$ maps $B$
+onto $\overline D(0,R)$ and $f^{\circ(\ell-n)}(s)=Q^{\ell-n}s$.  Hence
+\begin{equation}
+\label{eq:Uj-on-B}
+  \log\|U_j\|_B\le\bigl((Q-1)n+Q^{N-n}-1\bigr)s .
+\end{equation}
+Let $L_B=\prod_{\alpha\in W_{n+b}\cap B}(Z-\alpha)$; translation by $W_n$ permutes
+the components of $E_n$, so $\deg L_B=Q^{n+b}/M_n$.  The factors $Z-\alpha$ with
+$\alpha\in W_{n+b}\setminus B$ have constant absolute value on $B$, so for $z\in
+B\cap E_N\subseteq B\cap E_{n+b}$,
+\[
+  \frac{|L_B(z)|}{\|L_B\|_B}=\frac{|P_{n+b}(z)|}{\|P_{n+b}\|_B}
+  \le\frac{R}{R^{Q^b}}=e^{-(Q^b-1)s}.
+\]
+Put $l=\lceil(1+\eta/2)Q^{N-n-b}\rceil$ and $A_B=L_B^l$.  Its degree $m_B$
+satisfies $m_B\le(1+\eta/2)D/M_n+Q^{n+b}/M_n\le(1+\eta)D/M_n$.  Divide:
+$U_j=A_BV_j+R_{j,B}$ with $\deg R_{j,B}<m_B$.  Since $A_B$ is monic with all
+roots in $B$, long division in the normalized coordinates of $B$ gives
+$\|V_j\|_B\le\|U_j\|_B/\|A_B\|_B$.  For $z\in B\cap E_N$ therefore
+\[
+  \log|U_j(z)-R_{j,B}(z)|\le\log\|U_j\|_B-l(Q^b-1)s .
+\]
+Now $l(Q^b-1)\ge(1+\eta/2)(1-Q^{-b})Q^{N-n}\ge(1+\eta/2)(1-\eta/8)Q^{N-n}\ge
+(1+\eta/4)Q^{N-n}$, so by~\eqref{eq:Uj-on-B} the right side is at most
+$((Q-1)n-\tfrac\eta4Q^{N-n})s\le((Q-1)N-\kappa D)s$.
+\end{proof}
+
+\subsection{Determinant arrays}
+
+On the places with $s_v>0$ of a finite extension containing all data, define
+the probability measure
+\begin{equation}
+\label{eq:measure}
+  \mathfrak m(v)=\frac{w_vs_v}{H}.
+\end{equation}
+
+\begin{lemma}[Finite-level discrepancy]
+\label{lem:discrepancy}
+Let $k\ge1$, $n\ge1$, $0<\eta<1$, and let $N$, $\kappa$ be as in
+Lemma~\ref{lem:tate}; put $D=Q^N$.  Let $z_1,\dots,z_{D^k}\in\overline K^k$ be such
+that the matrix of values of the monomials $Z^e$, $0\le e_i<D$, at these points
+is invertible, and put $\sigma=D^{-k}\sum_u\sum_{i=1}^k\hh_\phi(z_{u,i})$.  For a
+place $v$ with $s_v>0$ and a product $B=B_1\times\cdots\times B_k$ of component
+discs of $E_{n,v}$ let $\rho_v(B)$ be the fraction of $u$ with $z_u\in B$.  Then
+\[
+  \int\max_B\Bigl(\rho_v(B)-\frac{(1+\eta)^k}{M_{n,v}^k}\Bigr)_+\,d\mathfrak m(v)
+  \le\frac{k(Q-1)N}{\kappa D}+\frac{\sigma}{\kappa H}+\frac{Q^N\sigma}{H}.
+\]
+\end{lemma}
+%
+%
+
+\begin{proof}
+Let $\Det$ be the determinant of the matrix of the functions
+$U_{\mathbf j}(\mathbf Z)=\prod_iU_{j_i}(Z_i)$, $0\le j_i<D$, at the $D^k$
+points; it equals the monomial determinant, so $\Det\neq0$.  Fix a place $v$
+with $s=s_v>0$ and a box $B$, and let $t$ be the number of rows with $z_u\in
+B\cap E_{N}^k$.  For such a row, replace each factor $U_{j_i}(z_{u,i})$ by
+$R_{j_i,B_i}(z_{u,i})$ from Lemma~\ref{lem:tate}.  The approximating rows lie in
+a space of dimension at most $b_*=\prod_im_{B_i}\le((1+\eta)D/M_n)^k$, namely
+the span of the coefficient vectors of the products of remainders.  By
+\eqref{eq:Uj-bound} and the ultrametric inequality, each entry of an
+approximating row has absolute value at most
+$\exp(k(Q-1)Ns+D\sum_i\lambda(z_{u,i}))$, and each entry of the difference row at
+most $\exp(k(Q-1)Ns+D\sum_i\lambda(z_{u,i})-\kappa Ds)$.  Expanding the determinant
+multilinearly in these $t$ rows, every non-zero term uses at least $(t-b_*)_+$
+difference rows, so
+\[
+  \log|\Det|_v\le D^kk(Q-1)Ns+D\sum_{u,i}\lambda_v(z_{u,i})-\kappa Ds\,(t-b_*)_+ .
+\]
+At every other place the same bound without the last term holds, by
+\eqref{eq:Uj-bound}.  Multiplying by $w_v$, summing with the product formula
+and dividing by $\kappa D^{k+1}H$ gives
+\[
+  \int\max_B\Bigl(\frac{t_v(B)}{D^k}-\frac{b_*}{D^k}\Bigr)_+\,d\mathfrak m(v)
+  \le\frac{k(Q-1)N}{\kappa D}+\frac{\sigma}{\kappa H}.
+\]
+Finally, by Lemma~\ref{lem:discs}(c), the fraction of rows not in $E_{N,v}^k$ is
+at most $D^{-k}\sum_{u,i}\mathbf 1[\lambda_v(z_{u,i})>Q^{-N}s_v]$, whose
+$\mathfrak m$-integral is at most $Q^N\sigma/H$.
+\end{proof}
+
+\subsection{A grid bound}
+
+We use two standard degree inequalities.  If an irreducible affine variety
+$Y$ of degree $D_Y$ is not contained in the zero set of a polynomial $F$ of
+degree $B_F$, the irreducible components of $Y\cap\{F=0\}$ have smaller dimension
+and their degrees sum to at most $D_YB_F$; and the Zariski closure of the image
+of an affine variety under a linear map has degree at most that of the
+variety \cite[Theorem~1 and Lemma~2]{Hei83}, \cite[Example~8.4.6]{Ful98}.
+%
+%
+
+\begin{lemma}
+\label{lem:hilbert}
+For an irreducible $X\subseteq\Aff^g$ of dimension $d$ and degree at most
+$\Delta$ and every $L\ge0$, the space $\overline K[X]_{\le L}$ of restrictions to $X$
+of polynomials of degree at most $L$ has dimension at most
+$C_1(g,\Delta)(L+1)^d$.
+\end{lemma}
+%
+
+\begin{proof}
+Choose coordinates $u_1,\dots,u_d$ algebraically independent on $X$.  For each
+other coordinate $y_j$, the closure of the projection of $X$ to $(u,y_j)$ is
+an irreducible hypersurface of degree at most $\Delta$, with equation
+$\sum_{i\le e_j}a_{ji}(u)y_j^i$, $e_j\le\Delta$, $a_{je_j}\neq0$.  Let
+$c=\prod_ja_{je_j}^L$, of degree at most $g\Delta L$.  Multiplying a monomial of
+degree at most $L$ by $c$ and reducing each power $y_j^\beta$, $\beta\ge e_j$, with
+the equation of $y_j$ (each reduction uses one factor $a_{je_j}$ and adds at
+most $\Delta$ to the degree in $u$) expresses it on $X$ as a combination of
+$u^\gamma\prod_jy_j^{b_j}$ with $b_j<e_j$ and $|\gamma|\le(1+2g\Delta)L$.
+Multiplication by $c$ is injective on $\overline K[X]$, so the dimension is at most
+$\Delta^{g}\binom{(1+2g\Delta)L+d}{d}$.
+\end{proof}
+
+\begin{lemma}[Ultrametric grid]
+\label{lem:grid}
+Let $X\subseteq\Aff^g$ be irreducible of dimension $d$ and degree at most
+$\Delta$, let $v$ be a place with $s_v>0$ and $n\ge1$, and consider the boxes
+$B_1\times\cdots\times B_g$ with each $B_i$ a component disc of $E_{n,v}$.  At most
+$C_0(g,\Delta)M_{n,v}^d$ of them meet $X(\Om_v)$, where
+$C_0=C_1(g,\Delta)g^d$.
+\end{lemma}
+%
+
+\begin{proof}
+Write $M=M_{n,v}$ and let $a$ run over representatives of the $M$ discs.  Put
+$L_a(Z)=\prod_{b\neq a}(Z-b)/(a-b)$.  Since the discs are cosets of a subgroup,
+$\prod_{b\neq a}|a-b|$ does not depend on $a$.  On the disc of $a$ each factor is
+$1+(z-a)/(a-b)$ with $|(z-a)/(a-b)|<1$, so $L_a\equiv1$ modulo the maximal ideal;
+on the disc of $a'\neq a$ one finds $|L_a(z)|=|z-a'|/|a-a'|<1$.  Choose a point
+of $X$ in each box meeting $X$.  The matrix of the values of the functions
+$\prod_iL_{a_i}(Z_i)$, one for each such box $(a_1,\dots,a_g)$, at these points is
+congruent to the identity modulo the maximal ideal, hence invertible.  So the
+restrictions of these functions to $X$ are linearly independent, and they
+have degree at most $g(M-1)$.  Lemma~\ref{lem:hilbert} bounds their number by
+$C_1(g(M-1)+1)^d\le C_1g^dM^d$.
+\end{proof}
+
+\subsection{Varieties that are not additive cosets}
+
+\begin{proposition}
+\label{prop:nonadditive}
+For fixed $q,r,g,\Delta$ there are $\delta_1>0$ and $B_1$ such that for all $K$,
+$\phi$ as in Theorem~\ref{thm:bog} and every irreducible $X\subseteq\Ga^g$ of degree
+at most $\Delta$ that is not an additive coset, the points of $X$ with
+$\hh_\phi\le\delta_1H(\phi)$ lie in $\{F=0\}$ for some $F$ of degree at most $B_1$
+not vanishing identically on $X$.
+\end{proposition}
+%
+
+\begin{proof}
+Suppose not, and take a sequence as in~\eqref{eq:Snu} with $X_\nu$ not an
+additive coset; pass to a subsequence with $d=\dim X_\nu$ and
+$k=\dim\overline{X_\nu-X_\nu}$ fixed.
+
+\emph{The dimension jump.}  For $x\in X_\nu$, $X_\nu-x$ is an irreducible closed
+subset of $Y_\nu=\overline{X_\nu-X_\nu}$ of dimension $d$.  If $k=d$, all of them
+equal $Y_\nu$, so $X_\nu-x_0$ is closed under differences and is a subgroup,
+which is excluded.  Hence $k\ge d+1$.  Choose $k$ coordinates algebraically
+independent on $Y_\nu$, with projection $\pi\colon Y_\nu\to\Aff^k$; the map
+$\delta(x,x')=\pi(x-x')$ from $X_\nu\times X_\nu$ to $\Aff^k$ is dominant.
+
+\emph{Constants.}  Let $C=C_0(g,\Delta)$ and fix $n$ with $q^n\ge4C\cdot2^g$.  Take
+$\eta=1/2$, so $\kappa=1/(8Q^n)$, and put $A_*=1/(CQ^{ng})$.  Fix $N$ satisfying
+Lemma~\ref{lem:tate} and $g(Q-1)N/(\kappa Q^N)<A_*/4$; put $D=Q^N$,
+$\mu=D^k$ and $L_0=k(D-1)$.  None of these depends on $\nu$.
+
+\emph{Sampling.}  Let $h_0=\dim\overline K_\nu[X_\nu]_{\le L_0}$, which is bounded by
+Lemma~\ref{lem:hilbert}.  We choose finite sets $A_\nu\subseteq S_\nu$ with
+$|A_\nu|\to\infty$ such that every polynomial of degree at most $L_0$ that is not
+identically zero on $X_\nu$ vanishes at no more than $h_0-1$ points of $A_\nu$.
+Choose points one at a time so that any $h_0$ of their evaluation functionals on
+$\overline K_\nu[X_\nu]_{\le L_0}$ are linearly independent.  At each step the
+excluded points lie in the union of finitely many hypersurfaces
+$\{f_W=0\}$, one for each span $W$ of $h_0-1$ earlier functionals, where
+$f_W\neq0$ in $\overline K_\nu[X_\nu]_{\le L_0}$ is annihilated by $W$.  For a target
+length fixed in advance the product of the $f_W$ has bounded degree and is not
+identically zero on $X_\nu$, so by bounded-degree genericity, for $\nu$ large,
+$S_\nu$ contains a point outside it.  The target length can be taken to tend
+to infinity slowly with $\nu$.
+
+Choose $\mu$ independent uniform pairs $(x_u,x'_u)\in A_\nu\times A_\nu$ and put
+$z_u=\delta(x_u,x'_u)$.  The monomial determinant of the $z_u$ is a function on
+$X_\nu^{2\mu}$ of degree at most $L_0$ in each of the $2\mu$ points, not
+identically zero because $\delta$ is dominant and the monomials are linearly
+independent on $\Aff^k$.  Specializing one point at a time, at each step
+choosing the remaining points so that the coefficient function in the next
+point is not identically zero, the probability that it vanishes is at most
+$2\mu(h_0-1)/|A_\nu|=o(1)$.  Moreover, by Lemma~\ref{lem:height-facts}(e),
+$\hh(z_{u,i})\le2H_\nu/\nu$, so $\sigma\le2kH_\nu/\nu$.
+
+\emph{Collisions.}  At a place $v$ with $s_v>0$ let $a_v$ be the fraction of
+$A_\nu$ in $E_{n,v}^g$.  By Lemma~\ref{lem:discs}(c),
+$\int(1-a_v)\,d\mathfrak m\le gQ^n/\nu$.  The points counted by $a_v$ occupy at
+most $CM_{n,v}^d$ boxes (Lemma~\ref{lem:grid}), so by Cauchy--Schwarz a random
+pair lies in a common box with probability at least $a_v^2/(CM_{n,v}^d)$; its
+difference then lies in the zero box of $E_{n,v}^g$, and its image under $\pi$
+in the zero box $0$ of $E_{n,v}^k$, because $E_{n,v}$ is a group and the boxes
+are cosets.  With $\rho_v(0)$ the fraction of the $z_u$ in that box and
+$A'=\int d\mathfrak m/(CM_{n,v}^d)\ge A_*$,
+\[
+  \mathbb E\int\rho_v(0)\,d\mathfrak m\ge A'-2gQ^n/\nu .
+\]
+On the other hand, by Lemma~\ref{lem:discrepancy} for the arrays with
+non-vanishing determinant and the trivial bound $\rho_v\le1$ for the others,
+\[
+  \mathbb E\int\rho_v(0)\,d\mathfrak m\le\int\frac{(3/2)^k}{M_{n,v}^k}\,d\mathfrak m
+  +\frac{A_*}4+o(1).
+\]
+Since $k\le g$, $k\ge d+1$ and $M_{n,v}\ge q^n\ge4C2^g$ (Lemma~\ref{lem:discs}(b)),
+$(3/2)^k/M_{n,v}^k\le1/(4CM_{n,v}^d)$, so the right side is at most $A'/2+o(1)$.
+This contradicts the lower bound for large $\nu$.
+\end{proof}
+
+\subsection{Additive cosets: equations and lifting of branches}
+
+Now let $X_\nu$ in~\eqref{eq:Snu} be additive cosets that are not
+$\phi_\nu$-cosets.  Choose $w_\nu\in S_\nu$ and replace $X_\nu$ by the connected
+algebraic subgroup $V_\nu=X_\nu-w_\nu$; it is not a $\phi_\nu$-submodule, its
+translated small points have height at most $2H_\nu/\nu$, and bounded-degree
+genericity is unchanged.  Let $\tau$ denote $Z\mapsto Z^p$ in this subsection
+and the next two; $\Om\{\tau\}$ is the ring of additive polynomials over an
+algebraically closed field $\Om$, and $\deg_\tau$ the largest exponent of
+$\tau$.
+
+Choose $d=\dim V_\nu$ coordinates $x_1,\dots,x_d$ independent on $V_\nu$.  For each
+other coordinate $y$, the projection of $V_\nu$ to $(x_1,\dots,x_d,y)$ has an
+irreducible hypersurface as closure, with an equation of the form
+\begin{equation}
+\label{eq:additive-eq}
+  \cB(y)=\sum_{i=1}^d\cA_i(x_i),
+\end{equation}
+where $\cB\neq0$ and $\cA_i$ are additive polynomials of degree at most $\Delta$.
+Indeed, let $F$ be an irreducible equation of the projected subgroup with
+$F(0)=0$; for $z$ in the subgroup, $F(X+z)$ and $F(X)$ differ by a scalar,
+which comparison of homogeneous parts of top degree shows to be $1$.  Then
+$F(X+Y)-F(X)-F(Y)$ has degree in $X$ below $\deg F$ and vanishes for $X$ in the
+subgroup, hence is $0$; so $F$ is additive, and an additive polynomial is a sum
+of univariate additive polynomials, whose exponents are powers of $p$.  The
+degree bound is the projection bound above.  No separability is assumed.
+
+\emph{The coefficients are bounded.}  Normalize the leading coefficient of
+$\cB$ to $1$.  On the projected hypersurface the monomials $y^{p^i}$ and
+$x_l^{p^i}$ of degree at most $\Delta$ satisfy a unique linear relation up to
+scalar, namely~\eqref{eq:additive-eq}.  By bounded-degree genericity it is
+computed from a matrix of their values at translated small points of corank
+one, whose entries have height $O(H)$ by Lemma~\ref{lem:height-facts}(d).
+We use the following interpolation estimate: if $\mathbf Mb=c$ is an invertible
+linear system with $L$ rows and every entry of the augmented matrix has
+$\log^+|\cdot|_v\le C_v$ at every place, then
+\begin{equation}
+\label{eq:cramer}
+  h\bigl([1:b_1:\cdots:b_L]\bigr)\le L\sum_vw_vC_v ,
+\end{equation}
+because the homogeneous coordinates can be taken to be minors of the augmented
+matrix.  Hence all coefficients of~\eqref{eq:additive-eq} have height $O(H)$.
+
+\emph{A cheap basis.}  For $m\ge0$ write $m=au+b$ with $0\le b<a$ and put
+$\cD_m(Z)=P_u(Z)^{p^b}$, monic additive of degree $p^m$.  By
+Lemma~\ref{lem:height-facts}(c),
+\begin{equation}
+\label{eq:Dm}
+  \log^+|\cD_m(x)|_v=p^b\log^+|P_u(x)|_v\le p^b\bigl(s_v+Q^u\lambda_v(x)\bigr)
+  \le p^{a-1}s_v+p^m\lambda_v(x).
+\end{equation}
+
+\begin{lemma}[Lifting all branches]
+\label{lem:branch}
+Let~\eqref{eq:additive-eq} be one of the equations of $V_\nu$, let
+$u_1,\dots,u_d$ be any small sequences and let $y$ be any sequence of solutions
+of $\cB(y)=\sum_i\cA_i(u_i)$.  Then $y$ is small.
+\end{lemma}
+%
+
+\begin{proof}
+The coefficients of $\cB(Y)-\sum\cA_i(u_i)$ have height $O(H)$, so the root bound
+gives $h(y)=O(H)$.  Fix $J\ge1$ and divide in $\Om\{\tau\}$: $P_J=\cS_J\cB+\cR_J$
+with $\deg_\tau\cR_J<\deg_\tau\cB$.  On the hypersurface~\eqref{eq:additive-eq},
+\begin{equation}
+\label{eq:division-identity}
+  P_J(y)=\sum_i\cS_J\cA_i(x_i)+\cR_J(y),
+\end{equation}
+and if all $\deg_\tau$ are at most $L$, the right side is a linear combination
+of the functions $\cD_m(x_i)$, $1\le i\le d$, $m\le aJ+L$, and $y^{p^b}$,
+$b<\deg_\tau\cB$; there are $O(J+1)$ of them.  They are linearly independent on
+the hypersurface: a relation would be a non-zero polynomial of $y$-degree below
+$\deg\cB$ vanishing on the irreducible hypersurface, or a non-zero relation in
+the independent $x_i$.  For fixed $J$ and large $\nu$, bounded-degree
+genericity provides translated small points at which the matrix of these
+functions is invertible, and interpolating $P_J(y)$ there recovers the
+coefficients of~\eqref{eq:division-identity}.  At the chosen points the
+entries have $\log^+|\cdot|_v$ at most $p^{a-1}s_v+p^{aJ+L}\lambda_v(x_i)$, at most
+$\Delta\log^+|y|_v\le\Delta(s_v+\lambda_v(y))$, and at most $s_v+Q^J\lambda_v(y)$
+respectively, by~\eqref{eq:Dm} and Lemma~\ref{lem:height-facts}(c),(d).  Bounding
+the maximum over the finitely many points of each $\lambda_v$ by their sum, the
+sum over $v$ of $w_v$ times the largest of these bounds is $O(H)+o_J(H)$, with
+the $O$-constant independent of $J$, because for fixed $J$ the points are small.
+By~\eqref{eq:cramer}, with $O(J+1)$ rows, the coefficient vector has height at
+most $C(J+1)H+o_J(H)$ with $C$ independent of $J$.  Evaluating
+\eqref{eq:division-identity} at the given $(u,y)$ and using~\eqref{eq:Dm} and
+$h(y)=O(H)$ gives $h(P_J(y))\le C'(J+1)H+o_J(H)$.  By
+Lemma~\ref{lem:height-facts}(c),(d),
+\[
+  \limsup_\nu\frac{\hh(y)}{H}\le\frac{C'(J+1)+1}{Q^J},
+\]
+and $J\to\infty$ gives the claim.
+\end{proof}
+
+\subsection{Operators in the skew field}
+
+Work in $\Om\{\tau\}$, $\tau c=c^p\tau$, and its skew field of fractions, realized
+in Laurent series $\sum_{j\ge j_0}b_j\tau^j$; this uses that $\Om$ is perfect.  The
+order $\ord_\tau$ (lowest exponent) is additive under products.  All operators
+below vary with $\nu$, with bounded $\deg_\tau$ and coefficients of height
+$O(H)$.
+
+\begin{lemma}[Common multiples]
+\label{lem:common}
+If $C,E\neq0$ in $\Om\{\tau\}$ have bounded $\deg_\tau$ and coefficients of height
+$O(H)$, there are $U,V\neq0$ with $CU=EV$, $\deg_\tau U\le\deg_\tau E$,
+$\deg_\tau V\le\deg_\tau C$ and coefficients of height $O(H)$; and similarly for
+left multiples.
+\end{lemma}
+%
+
+\begin{proof}
+The unknown coefficients outnumber the equations.  For right multiples the
+equation for $\tau^k$ is a sum of terms $c_iu_{k-i}^{p^i}$ and $e_iv_{k-i}^{p^i}$;
+taking $p^k$-th roots makes it linear in $u_j^{p^{-j}}$ and $v_j^{p^{-j}}$.  A
+solution by minors has height $O(H)$, and raising back to fixed powers keeps
+$O(H)$.  For left multiples the equations are already linear.  Neither member
+of a non-zero solution vanishes, since degrees add.
+\end{proof}
+
+A \emph{representation} of a rational operator is $U=\cN\cD^{-1}$ with
+$\cN,\cD\in\Om\{\tau\}$, $\cD\neq0$, of bounded degree and coefficients of height
+$O(H)$.  It has \emph{property $\cS$} if for every sequence $t$, $\cD(t)$ small
+implies $\cN(t)$ small.  For $U_i=\cB^{-1}\cA_i$ from~\eqref{eq:additive-eq},
+Lemma~\ref{lem:common} gives $\cB\cN=\cA_i\cD$, and the representation $\cN\cD^{-1}$
+of $U_i$ has property $\cS$ by Lemma~\ref{lem:branch} with $u_i=\cD(t)$ and the
+other inputs $0$.  Property $\cS$ is stable under sums, differences and
+products of bounded length: if $U=\cN\cD^{-1}$, $U'=\cN'\cD'^{-1}$ and $\cD\cL=\cN'\cR$,
+then $UU'=\cN\cL(\cD'\cR)^{-1}$, and $\cD'\cR(t)$ small implies $\cN'\cR(t)=\cD\cL(t)$
+small, hence $\cN\cL(t)$ small; for sums use a common right multiple of the
+denominators and Lemma~\ref{lem:height-facts}(e).  The operator $P$ and the
+scalars of $\Fq$ have property $\cS$.
+
+\begin{lemma}
+\label{lem:non-invariant}
+If every $U_i$ arising from every equation~\eqref{eq:additive-eq} of $V_\nu$
+commutes with $P$ and with every $\alpha\in\Fq$, then $V_\nu$ is a
+$\phi_\nu$-submodule.  Consequently there is a non-zero rational operator $\Xi$
+with a representation of property $\cS$, of $\tau$-degrees at most $B_0$
+depending only on $\Delta$ and $Q$, with $\ord_\tau\Xi\neq0$.
+\end{lemma}
+%
+
+\begin{proof}
+Let $L$ be $P$ or $\alpha\in\Fq^\times$, and take a common left multiple $C\cB L=E\cB$.
+If $U_iL=LU_i$, then $C\cA_iL=C\cB U_iL=C\cB LU_i=E\cB U_i=E\cA_i$, so on the
+hypersurface $C\bigl(\cB L(y)-\sum_i\cA_iL(x_i)\bigr)=0$.  The bracket maps the
+irreducible $V_\nu$ into the finite set $\ker C$ and vanishes at $0$, so it
+vanishes on $V_\nu$; that is, $L(V_\nu)$ satisfies every projected equation.  The
+common zero set $Z$ of these equations is an algebraic subgroup of dimension
+$d$, finite over the coordinates $x$, containing $V_\nu$, so $V_\nu=Z^\circ$, and
+$\overline{L(V_\nu)+V_\nu}$, irreducible and contained in $Z$, equals $V_\nu$.  Thus
+$V_\nu$ is stable under $P$ and $\Fq$, hence under $A$.
+
+Since $V_\nu$ is not a submodule, some $U_i$ fails to commute with $P$ or with
+some $\alpha$.  If $\ord_\tau U_i\neq0$ take $\Xi=U_i$; otherwise
+$\ord_\tau U_i=0$, the commutator $[P,U_i]$ or $[\alpha,U_i]$ is non-zero, and
+its order is positive because the terms of order zero commute.  Take $\Xi$ to
+be this commutator.
+\end{proof}
+
+\begin{lemma}[Quadratic growth]
+\label{lem:quadratic}
+For every $n\ge0$ the operators $P^i\Xi^j$, $0\le i,j\le n$, are linearly
+independent over $\Fp$.
+\end{lemma}
+%
+%
+
+\begin{proof}
+Let $c=\ord_\tau\Xi\neq0$ and let $b_j$ be the lowest coefficient of $\Xi^j$, of
+order $jc$.  In a non-trivial combination $\sum\gamma_{ij}P^i\Xi^j$,
+$\gamma_{ij}\in\Fp$, take the $j$ with $\gamma_{\cdot j}\neq0$ of smallest order $jc$.
+The coefficient of $\tau^{jc}$ is $b_j\sum_i\gamma_{ij}\theta^i$, because $P^i$ has
+order-zero coefficient $\theta^i$; it is non-zero because $\theta$ is transcendental
+over $\Fp$.
+\end{proof}
+
+\emph{A common parametrization.}  Write $\Xi=\cN\cD^{-1}$.  For a fixed $n$ there
+are non-zero additive polynomials $\Psi_0,\dots,\Psi_n$ with $\Psi_0$ monic,
+\begin{equation}
+\label{eq:Psi}
+  \Xi\Psi_j=\Psi_{j+1}\ (j<n),\qquad \deg_\tau\Psi_j\le nB_0,\qquad
+  \Psi_0(t)\text{ small}\Rightarrow\Psi_j(t)\text{ small for all }j,
+\end{equation}
+and coefficients of height $O_n(H)$.  Start with $\Psi_0=1$; given
+$\Psi_0,\dots,\Psi_l$, take $\cD\cL=\Psi_l\cR$ by Lemma~\ref{lem:common}, replace
+each $\Psi_j$ by $\Psi_j\cR$ and append $\cN\cL$.  Then $\Xi(\Psi_l\cR)=\cN\cD^{-1}\cD\cL
+=\cN\cL$, degrees grow by at most $B_0$ per step, and the implication
+in~\eqref{eq:Psi} follows from property $\cS$, because in the final list
+$\Psi_j=\cD\cL\cR'$ and $\Psi_{j+1}=\cN\cL\cR'$ for the multipliers $\cL$, $\cR'$ of
+the later steps.  Finally precompose all $\Psi_j$ with a scalar of height
+$O_n(H)$ to make $\Psi_0$ monic.  Let
+\[
+  \cF_n=\Span_{\Fp}\{P^i\Psi_j:\ 0\le i,j\le n\}.
+\]
+Every $F\in\cF_n$ has $\deg_\tau F\le m:=n(a+B_0)$, and $\Psi_0(t)$ small implies
+$F(t)$ small.  Since $P^i\Psi_j=P^i\Xi^j\Psi_0$ and $\Om\{\tau\}$ has no zero
+divisors, Lemma~\ref{lem:quadratic} gives
+\begin{equation}
+\label{eq:dim-quadratic}
+  \dim_{\Fp}\cF_n=(n+1)^2 .
+\end{equation}
+
+\subsection{Leading coefficients and a linear bound}
+
+\begin{lemma}[Leading coefficients]
+\label{lem:plateau}
+Let $\Psi_0$ be monic of fixed $\tau$-degree $c_0$ with coefficients of height
+$O(H)$, and $F\neq0$ of fixed $\tau$-degree $k_F$ with leading coefficient
+$\beta$, such that $\Psi_0(t)$ small implies $F(t)$ small for every sequence $t$.
+Then $h(\beta)=o(H)$.
+\end{lemma}
+%
+%
+
+\begin{proof}
+Fix $J\ge0$.  The additive polynomial $P_JF$ has degree $p^{aJ+k_F}$ and leading
+coefficient $\beta^{Q^J}$.  Use the monic triangular basis $Z^{p^i}$, $i<c_0$,
+and $P_u(\Psi_0(Z))^{p^b}$, $c_0+au+b\le aJ+k_F$, $0\le b<a$, of the additive
+polynomials of $\tau$-degree at most $aJ+k_F$.  Choose $t_0,\dots,t_{aJ+k_F}$ with
+$\Psi_0(t_l)$ $\Fp$-linearly independent torsion points (in $W_n$ for large $n$);
+then the $t_l$ are $\Fp$-independent, and the matrix of the basis at the $t_l$
+is a triangular change of an invertible Moore matrix, because a non-zero
+additive polynomial of degree at most $p^{aJ+k_F}$ cannot vanish on
+$p^{aJ+k_F+1}$ points.  By the root bound the $t_l$ have $\log^+|t_l|_v$ bounded by
+a constant multiple of $s_v$ plus $\log^+$ of the coefficients of $\Psi_0$,
+uniformly in $l$ and $J$.  The high basis columns are evaluated at torsion
+points and have $\log^+|\cdot|_v\le p^{a-1}s_v$; the low columns have integrated
+bound $O(H)$; and the values $P_JF(t_l)$ have $\log^+|\cdot|_v\le
+s_v+Q^J\lambda_v(F(t_l))$, with $F(t_l)$ small because $\Psi_0(t_l)$ is torsion.
+By~\eqref{eq:cramer} the coefficient of the top basis element, which is
+$\beta^{Q^J}$, has height at most $C(J+1)H+o_J(H)$ with $C$ independent of $J$
+(it may depend on $c_0$, $k_F$ and the implied constant in the heights of the
+coefficients of $\Psi_0$, which are fixed).
+Hence $Q^Jh(\beta)\le C(J+1)H+o_J(H)$; take $\limsup_\nu$ and then $J\to\infty$.
+\end{proof}
+
+Fix $n$, let $m=n(a+B_0)$ and $c_0=\deg_\tau\Psi_0\le nB_0$, choose an integer
+$\ell_0=\ell_0(Q)$ with
+\begin{equation}
+\label{eq:ell0}
+  Q^{m'+\ell_0}-1\ge10Q(Q-1)(2m'+\ell_0)\qquad\text{for all }m'\ge0,
+\end{equation}
+and put $\ell=2m+\ell_0$, $W_\ell=\ker P_\ell$ and $\cT=\Psi_0^{-1}(W_\ell)$, an
+$\Fp$-space with $\dim_{\Fp}\cT\le c_0+a\ell$.  For $F\in\cF_n$ and $t\in\cT$,
+$F(t)$ is small.  The set $\cF_n\times\cT$ has size bounded independently of
+$\nu$, so by Lemma~\ref{lem:plateau}, applied to a violating sequence if
+necessary, all leading coefficients $\beta_F$ of non-zero $F\in\cF_n$ have
+height $o(H)$, uniformly over $\cF_n$.
+
+\begin{lemma}
+\label{lem:good-place}
+For large $\nu$ there is a place $v$ with $s_v>0$ such that
+\begin{equation}
+\label{eq:good-place}
+  \log|\theta|_v\ge-4(Q-1)s_v,\qquad
+  \log|\beta_F|_v\ge-\frac{s_v}{4Q}\ (0\neq F\in\cF_n),\qquad
+  F(t)\in E_{2,v}\ (F\in\cF_n,\ t\in\cT).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the measure~\eqref{eq:measure}, the places violating the first condition
+have measure at most $h(\theta^{-1})/(4(Q-1)H)\le1/4$ by the product formula
+and~\eqref{eq:h-theta}; those violating the second have measure at most
+$4Q\sum_Fh(\beta_F)/H=o(1)$; and by Lemma~\ref{lem:discs}(c) those violating the
+third have measure at most $Q^2\sum_{F,t}\hh(F(t))/H=o(1)$.
+\end{proof}
+
+\begin{lemma}[Injectivity at one place]
+\label{lem:injective}
+At a place $v$ as in Lemma~\ref{lem:good-place}, the $\Fp$-linear map
+\[
+  \cF_n\longrightarrow\Hom_{\Fp}(\cT,G_{2,v}),\qquad F\longmapsto\bigl(t\mapsto
+  F(t)\bmod\overline D(0,e^{t_{2,v}})\bigr)
+\]
+is injective.
+\end{lemma}
+%
+
+\begin{proof}
+Let $0\neq F$ map to $0$; write $s=s_v$, $\delta_F=\deg F\le p^m$ and
+$\delta_0=\deg\Psi_0=p^{c_0}$.  By Lemma~\ref{lem:discs}(d), $|F(t)|_v\le e^{-s/Q}$
+for $t\in\cT$.  Let $G(X)=\prod_{\Psi_0(t)=X}F(t)$, the product over the roots with
+multiplicity, that is $G(X)=\Res_Z(\Psi_0(Z)-X,F(Z))$.  Computing the resultant
+from the roots of $F$ instead shows $\deg G=\delta_F$ and $\lc(G)=\pm\beta_F^{\delta_0}$,
+also when $\Psi_0$ is inseparable.  For $x\in W_\ell$ all roots of $\Psi_0(Z)-x$ lie
+in $\cT$, so $|G(x)|_v\le e^{-\delta_0s/Q}$.  Write $Q^\ell-1=\ell_1\delta_F+b$ with
+$0\le b<\delta_F$.  Then $\ell_1\ge Q^\ell/\delta_F-1\ge Q^{m+\ell_0}-1\ge10Q(Q-1)\ell$ by
+\eqref{eq:ell0}.  Let $U_b$ be the digit polynomial~\eqref{eq:digit} with $N=\ell$;
+$|U_b(x)|_v\le e^{(Q-1)\ell s}$ for $x\in W_\ell$.  The polynomial $\mathcal J=G^{\ell_1}U_b$ has
+degree $Q^\ell-1$ and leading coefficient $\pm\beta_F^{\delta_0\ell_1}$.  Since $P_\ell$ is
+monic of degree $Q^\ell$ with simple roots $W_\ell$ and $P_\ell'=\theta^\ell$, Lagrange
+interpolation gives $\lc(\mathcal J)=\sum_{x\in W_\ell}\mathcal J(x)/\theta^\ell$.  Hence, by the first
+condition of~\eqref{eq:good-place},
+\[
+  \delta_0\ell_1\log|\beta_F|_v\le\Bigl(5(Q-1)\ell-\frac{\delta_0\ell_1}{Q}\Bigr)s,
+  \qquad\text{so}\qquad\log|\beta_F|_v\le\Bigl(\frac{5(Q-1)\ell}{\ell_1}-\frac1Q\Bigr)s\le
+  -\frac{s}{2Q},
+\]
+contradicting the second condition.
+\end{proof}
+
+\begin{proposition}
+\label{prop:additive}
+For fixed $q,r,g,\Delta$ there are $\delta_2>0$ and $B_2$ such that for all $K$,
+$\phi$ as in Theorem~\ref{thm:bog} and every additive coset $X\subseteq\Ga^g$ of
+degree at most $\Delta$ that is not a $\phi$-coset, the points of $X$ with
+$\hh_\phi\le\delta_2H(\phi)$ lie in $\{F=0\}$ for some $F$ of degree at most $B_2$ not
+vanishing identically on $X$.
+\end{proposition}
+%
+
+\begin{proof}
+Otherwise take the sequence of this subsection.  Since $|G_{2,v}|\le Q^2=p^{2a}$,
+Lemma~\ref{lem:injective} gives
+\[
+  \dim_{\Fp}\cF_n\le2a(c_0+a\ell)\le2a\bigl(nB_0+2an(a+B_0)+a\ell_0\bigr),
+\]
+which is linear in $n$.  Fix $n$ so large that $(n+1)^2$ exceeds the right
+side; for large $\nu$ this contradicts~\eqref{eq:dim-quadratic}.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:bog} and its corollaries}
+
+\begin{lemma}
+\label{lem:torsion-dense}
+The torsion points of a connected $\phi$-submodule $V\subseteq\Ga^g$ are Zariski
+dense in $V$.
+\end{lemma}
+%
+
+\begin{proof}
+Choose $d=\dim V$ independent coordinates as in~\eqref{eq:additive-eq}; the
+projection $\pi\colon V\to\Ga^d$ is finite, because each other coordinate
+satisfies an equation with constant non-zero leading coefficient, and
+dominant, hence surjective.  The group $\ker\pi$ is finite and stable under $P$, so its
+points have finite forward orbits and are torsion.  A lift to $V$ of a point
+of $W_j^d$ has $P_j$-image in $\ker\pi$, so it is torsion.  The union
+$\bigcup_jW_j^d$ is Zariski dense in $\Ga^d$, and the closure of its lifts has
+dimension $d$, hence equals $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bog}]
+For each $D'$ let $\delta(D')$, $B(D')$ be the constants of
+Proposition~\ref{prop:cut} for degree bound $D'$.  Put $\Delta_0=\Delta$,
+$\Delta_{j+1}=\Delta_j\max(1,B(\Delta_j))$ for $j<g$, and
+\[
+  \varepsilon_0=\min_{0\le j<g}\delta(\Delta_j),\qquad N_0=\Delta_g .
+\]
+Let $S=S_{\varepsilon_0H}(X)$.  Starting from $\{X\}$, at each stage keep the
+components that are $\phi$-cosets; replace every other component $Y$, of
+degree at most $\Delta_j$, by the irreducible components of $Y\cap\{F=0\}$ for the
+$F$ of Proposition~\ref{prop:cut}, which contain $S\cap Y$ because
+$\varepsilon_0H\le\delta(\Delta_j)H$; and discard components that do not meet $S$.  By
+the degree inequality above, the total degree stays at most $\Delta_{j+1}$, and
+every component that is not kept drops in dimension.  After at most $g$
+stages every component is a $\phi$-coset (points are $\phi$-cosets of
+$V=0$), so
+\[
+  S\subseteq\bigcup_{\nu=1}^m(z_\nu+V_\nu)\subseteq X,\qquad\sum_\nu\deg V_\nu\le N_0,
+\]
+with each $z_\nu+V_\nu$ meeting $S$; choose $z_\nu$ in $S\cap(z_\nu+V_\nu)$.  By
+Lemma~\ref{lem:height-facts}(f) and Lemma~\ref{lem:torsion-dense},
+$z_\nu+V_{\nu,{\rm tor}}\subseteq S$ is dense in $z_\nu+V_\nu$, so taking closures gives
+the asserted equality.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bog-absolute}]
+By~\eqref{eq:h-theta}, $\varepsilon_0/(Q-1)\le\varepsilon_0H$.  Run the proof of
+Theorem~\ref{thm:bog} with $S'=S_{\varepsilon_0/(Q-1)}(X)$ in place of $S$: at each
+stage $S'\cap Y\subseteq S\cap Y\subseteq\{F=0\}$, components not meeting $S'$ are
+discarded, the $z_\nu$ are chosen in $S'$, and $z_\nu+V_{\nu,{\rm tor}}\subseteq S'$ by
+Lemma~\ref{lem:height-facts}(f).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bog-consequences}]
+(i) If $S$ is dense, $X$ is the union of the cosets, hence equal to one of
+them because it is irreducible.  (ii) A point of $S\cap X^{\rm free}$ lies in a
+coset $z_\nu+V_\nu$ with $\dim V_\nu=0$, that is, it is one of the points $z_\nu$
+with $V_\nu=0$; there are at most $N_0$ of these, since each has degree $1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fixed}]
+First, $\hh_\phi(x)=0$ implies that $x$ is torsion: all $P_j(x)$ lie in the
+field generated over $K$ by $x$ and the coefficients of $\phi$, and have height at
+most $H$ by Lemma~\ref{lem:height-facts}(d); by the Northcott property they take
+finitely many values, so the orbit repeats and $\phi_{T^i-T^j}(x)=0$ for some
+$i\neq j$.
+
+(i) Choose $d=\dim V$ independent coordinates and the finite projection
+$\pi\colon V\to\Ga^d$ of Lemma~\ref{lem:torsion-dense}.  For $v'\in V$ each other
+coordinate satisfies an equation~\eqref{eq:additive-eq}, so the root bound
+gives $h(v'_j)\le C(V)+\Delta\sum_{i\le d}h(v'_i)$; applying this to $P_n(v')$,
+dividing by $Q^n$ and using Lemma~\ref{lem:height-facts}(d),
+$\hh(v'_j)\le\Delta\sum_{i\le d}\hh(v'_i)$.  Let $x\in X$ and write $x=b'+v'$ with
+$v'\in V$, $\pi(v')=\pi(x)$, so that $b'\in X$ and $\pi(b')=0$.  The points $b'$ with
+$\pi(b')=0$ differ by elements of the finite group $\ker\pi$, which consists of
+torsion points, so their common height $\hh(b')$ does not depend on $x$; and
+$\hh(b')\le\hh(x)+\Delta\sum_{i\le d}\hh(x_i)\le(1+d\Delta)\hh(x)$ by
+Lemma~\ref{lem:height-facts}(e).  If $\hh(b')=0$, $b'$ is torsion and $X=b'+V$ is a
+torsion translate, which is excluded.  Hence
+$\inf_X\hh\ge\hh(b')/(1+d\Delta)>0$.
+
+(ii) If $X$ is a $\phi$-coset, (i) gives $\eta>0$ with $S_\eta(X)=\emptyset$.
+Otherwise Corollary~\ref{cor:bog-consequences}\,(i) applies with
+$\eta=\varepsilon_0H(\phi)$.
+\end{proof}
+
+%
+\section{Standard Zilber--Pink in special characteristic}
+\label{sec:zp}
+
+%
+%
+%
+%
+%
+%
+%
+
+In this section $A=\Fq[T]$, $\Fbar=\overline{\mathbb F}_q$, and $K$ is an
+algebraically closed $A$-field of special characteristic; all Drinfeld
+modules are over $K$.  Standard special subvarieties are those of
+Definition~\ref{def:atypical}.  By definition they are irreducible, and each is
+a coset of a connected algebraic subgroup of $\Ga^n$; the image of a coset
+under a homomorphism of algebraic groups, for instance a coordinate
+projection, is a coset.
+
+\subsection{Isotrivial factors}
+
+\begin{lemma}
+\label{lem:isotrivial-torsion}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\psi$ has all its coefficients in $\Fbar$, then $\psi_{\rm tor}=\Fbar$.
+\item An isomorphism $x\mapsto ux$ between Drinfeld modules maps torsion to
+torsion and connected submodules to connected submodules, so on a product it
+maps standard special subvarieties onto standard special subvarieties and
+preserves atypical and maximal atypical subvarieties.
+\end{enumerate}
+In particular, every isotrivial factor of a product may be replaced by an
+isomorphic module with coefficients in $\Fbar$, whose torsion is $\Fbar$; and
+for $\psi_T=\tau$, which has characteristic $(T)$ and rank one,
+$\psi_{\rm tor}=\Fbar$.
+\end{lemma}
+%
+
+\begin{proof}
+(a) If $a\neq0$, $\psi_a$ is a non-zero additive polynomial with coefficients in
+$\Fbar$, so its roots are algebraic over $\Fq$.  Conversely, let $c\in\Fbar$ and let
+$\mathbb F_{q^m}$ contain $c$ and the coefficients of $\psi_T$; the orbit
+$\{\psi_b(c):b\in A\}$ lies in $\mathbb F_{q^m}$, so $\psi_{T^i}(c)=\psi_{T^j}(c)$ for
+some $i>j$ and $\psi_{T^i-T^j}(c)=0$.  (b) is clear.  For $\psi_T=\tau$ and
+$c\in\mathbb F_{q^m}$ one has directly $\psi_{T^m-1}(c)=c^{q^m}-c=0$.
+\end{proof}
+
+\subsection{Counterexamples}
+
+\begin{proposition}[The hyperbola]
+\label{prop:hyperbola}
+Let $\psi_T=\tau$, in special characteristic.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item In $\psi^2$, the hyperbola $X=V(xy-1)$ has the points $P_c=(c,c^{-1})$,
+$c\in\Fbar^\times$, as maximal atypical subvarieties; they are infinitely many
+and Zariski dense in $X$.
+\item In $\psi^3$, $X=V(xy-1)\times\Ga$ has the curves
+$S_c=\{c\}\times\{c^{-1}\}\times\Ga$, $c\in\Fbar^\times$, as maximal atypical
+subvarieties; each has expected dimension $0$ and actual dimension $1$.
+\end{enumerate}
+\end{proposition}
+%
+
+\begin{proof}
+(a) By Lemma~\ref{lem:isotrivial-torsion}, $P_c$ is a torsion point, so
+$\{P_c\}$ is a standard special subvariety, and $\dim(X\cap\{P_c\})=0>1+0-2$.
+The curve $X$ is not a coset: if $X+(a,b)=X$, then $(x+a)(x^{-1}+b)=1$ for all
+$x\neq0$, that is $bx^2+abx+a=0$ identically, so $a=b=0$; but a
+positive-dimensional coset has a positive-dimensional translation stabilizer.
+Hence $X$ lies in no proper standard special subvariety: a special curve
+containing $X$ would equal $X$.  So the only special containing $X$ is $\psi^2$,
+and $X$ is not atypical.  The only irreducible subvariety of $X$ strictly
+containing $P_c$ is $X$, so every $P_c$ is maximal atypical.  The set $\Fbar^\times$
+is infinite.
+
+(b) $S_c$ is the translate of the connected submodule $0\times0\times\psi$ by
+the torsion point $(c,c^{-1},0)$, and $X\cap S_c=S_c$ with $1>2+1-3=0$.  The only
+irreducible subvariety of $X$ strictly containing $S_c$ is $X$.  The surface $X$
+is not a coset, since its projection to the first two coordinates is the
+hyperbola, and so it lies in no proper standard special subvariety; it is not
+atypical.
+\end{proof}
+
+\begin{proposition}[Two isotrivial factors]
+\label{prop:two-isotrivial}
+In special characteristic, let $G=I_1\times I_2\times G'$ with $I_1$, $I_2$
+isotrivial and $G'$ any product of Drinfeld modules, $\dim G=n\ge2$.  After
+replacing $I_1$, $I_2$ by isomorphic modules with coefficients in $\Fbar$, the
+hypersurface $X=V(xy-1)\times G'$ has the maximal atypical subvarieties
+$S_c=\{c\}\times\{c^{-1}\}\times G'$, $c\in\Fbar^\times$, of dimension $n-2$ and
+expected dimension $n-3$.  Hence standard Zilber--Pink fails for $G$.
+\end{proposition}
+%
+%
+
+\begin{proof}
+By Lemma~\ref{lem:isotrivial-torsion}, $(c,c^{-1},0)$ is torsion, so $S_c$ is a
+standard special subvariety, and $X\cap S_c=S_c$ with $n-2>(n-1)+(n-2)-n$.  The
+only irreducible subvariety of $X$ strictly containing $S_c$ is $X$, and $X$ is
+not a coset, because its projection to the first two coordinates is the
+hyperbola; so $X$ lies in no proper standard special subvariety and is not
+atypical.  The isomorphisms of Lemma~\ref{lem:isotrivial-torsion}(b) transport
+the conclusion to the original factors.
+\end{proof}
+
+\begin{theorem}[A counterexample without torsion points]
+\label{thm:no-torsion}
+Let $\psi_T=\tau$ over an algebraically closed field $K\supseteq\Fbar$ of
+transcendence degree at least $2$ over $\Fbar$.  There is a smooth irreducible
+threefold $X\subseteq\psi^5$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X$ contains no torsion point;
+\item $X$ is contained in no proper subvariety of $\Ga^5$ defined over $\Fbar$;
+\item $X$ has infinitely many maximal atypical subvarieties, all of dimension
+one and expected dimension zero.
+\end{enumerate}
+\end{theorem}
+%
+%
+%
+%
+%
+
+\begin{proof}
+Let $t,u\in K$ be algebraically independent over $\Fbar$, put $p=\operatorname{char}K$,
+$a=p+1$, $b=2p+1$, and use coordinates $(x,y,z,v,w)$ on $\Ga^5$.  Let
+\[
+  X:\qquad z=x^a+u(xy-1),\qquad v=tx^b,
+\]
+the graph of a morphism $\Aff^3\to\Aff^2$ in the coordinates $(x,y,w)$; it is
+smooth and irreducible of dimension $3$.
+
+(i) A torsion point has all coordinates in $\Fbar$ (Lemma~\ref{lem:isotrivial-torsion}).
+If $x\neq0$ at a point of $X$ then $t=v/x^b$, and if $x=0$ then $z=-u$; neither
+lies in $\Fbar$.
+
+(ii) On the open set $x(xy-1)\neq0$ of $X$ one recovers
+\begin{equation}
+\label{eq:recover}
+  t=v/x^b,\qquad u=(z-x^a)/(xy-1).
+\end{equation}
+So the coordinates of a generic point of $X$ generate over $\Fbar$ a field
+containing $t$, $u$ and three elements algebraically independent over
+$\overline{\Fbar(t,u)}$, of transcendence degree $5$; no proper $\Fbar$-defined
+subvariety contains $X$.
+
+(iii) Every standard special subvariety of $\psi^5$ is defined over $\Fbar$.
+Indeed, a connected submodule $H$ satisfies $\tau(H)\subseteq H$ for the
+coordinatewise $q$-th power map, which is a bijection onto the variety
+$H^{(q)}$ defined by the equations of $H$ with coefficients raised to the $q$-th
+power; as $H^{(q)}$ is irreducible of the same dimension, $H^{(q)}=H$.  The space
+of equations of $H$ of degree at most $e$ is then stable under the coefficientwise
+$q$-th power map, so its reduced row-echelon basis is fixed by it and has
+coefficients in $\Fq$.  Translation by a torsion point, which has coordinates in
+$\Fbar$, keeps the definition over $\Fbar$.
+
+For $c\in\Fbar^\times$ let $S_c=\{c\}\times\{c^{-1}\}\times\{c^a\}\times\Ga^2$, the
+translate of the connected submodule $0^3\times\psi^2$ by a torsion point.  Then
+$X\cap S_c=W_c=\{(c,c^{-1},c^a,tc^b,w):w\in K\}$, irreducible of dimension $1$,
+whereas $\dim X+\dim S_c-5=3+2-5=0$.  So $W_c$ is atypical.
+
+Suppose that an atypical irreducible $Y\subseteq X$ strictly contains $W_c$.  If
+$Y=X$, then $X$ would lie in a proper standard special subvariety, which (ii)
+and the previous paragraph exclude.  So $\dim Y=2$, and $Y$ is a component of
+$X\cap S$ for a standard special $S$ with $2>3+\dim S-5$, that is $\dim S\le3$.
+If $Y\not\subseteq V(x(xy-1))$, then by~\eqref{eq:recover} the coordinates of a
+generic point of $Y$ generate over $\Fbar$ a field of transcendence degree at
+least $2+\dim Y=4$, which is impossible inside the $\Fbar$-defined $S$ of
+dimension at most $3$.  So $Y\subseteq V(x(xy-1))$, and as $x=c\neq0$ on $W_c$,
+$Y\subseteq X\cap V(xy-1)=\{(x,x^{-1},x^a,tx^b,w)\}$, which is irreducible of
+dimension $2$; hence $Y$ is equal to it.  The smallest $\Fbar$-defined
+subvariety containing $Y$ is $C=V(xy-1,\,z-x^a)\times\Ga^2$: it contains $Y$, and
+since $t$ is transcendental over $\Fbar$, a generic point of $Y$ has coordinates
+of transcendence degree $3=\dim C$ over $\Fbar$.  So $S\supseteq C$, and
+$\dim S\le3=\dim C$ forces $S=C$.  But $C$ is not a coset, since its projection to
+$(x,y)$ is the hyperbola.  This contradiction shows that every $W_c$ is maximal
+atypical, and there are infinitely many.
+\end{proof}
+
+\subsection{Torsion of bounded degree}
+
+Let $N$ be a non-isotrivial Drinfeld module over $K$.  Choose a non-constant
+$a\in A$ in the characteristic of $K$ and conjugate $N$ by a scalar so that
+\begin{equation}
+\label{eq:normalized-f}
+  f(X)=N_a(X)=X^{Q}+\sum_{i=e}^{r'-1}b_iX^{q^i},\qquad Q=q^{r'},\quad e\ge1,\
+  b_e\neq0 .
+\end{equation}
+The constant term vanishes because $a$ lies in the characteristic.
+
+\begin{lemma}
+\label{lem:normalized}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $N$ is isotrivial if and only if all $b_i$ lie in $\Fbar$.
+\item The torsion points of $N$ are exactly the points with finite forward
+orbit under $f$.
+\end{enumerate}
+\end{lemma}
+%
+
+\begin{proof}
+(a) If $N$ is isotrivial, $f$ is conjugate by a scalar $\lambda$ to an additive
+polynomial with coefficients in $\Fbar$ and leading coefficient $c\in\Fbar^\times$;
+monicity of $f$ gives $\lambda^{Q-1}=c$, so $\lambda\in\Fbar$ and all $b_i\in\Fbar$.
+Conversely, suppose all $b_i\in\Fbar$, and let $g=\sum_{j\le s}g_j\tau^j$ be the
+conjugate of $N_T$, which commutes with $f$.  Comparing the coefficients of
+$\tau^{r'+s}$ in $f\circ g=g\circ f$ gives $g_s^Q=g_s$.  Comparing the coefficients
+of $\tau^{r'+s-t}$, $t\ge1$, gives $g_{s-t}^Q-g_{s-t}=$ a polynomial expression in the
+$b_i$ and $g_{s-t+1},\dots,g_s$.  By induction every $g_j$ is algebraic over
+$\Fbar$, hence lies in $\Fbar$, and $N$ is isotrivial.
+
+(b) A torsion point $w$ has finite $A$-orbit, since $\{b\in A:N_b(w)=0\}$ is a
+non-zero ideal of finite index.  Conversely, $f^{\circ i}(w)=f^{\circ j}(w)$ with $i>j$
+gives $N_{a^i-a^j}(w)=0$, and $a^i\neq a^j$.
+\end{proof}
+
+\begin{lemma}[Packing at a bad place]
+\label{lem:packing}
+Let $R=\Fbar[s_1,\dots,s_h]$, $L=\Frac(R)$, and let $E/L$ be finite of degree $M$.
+Let $f$ be as in~\eqref{eq:normalized-f} with coefficients in $E$, integral over
+$R$, not all in $\Fbar$.  Then at most $Q^M$ elements of $E$ have finite forward
+orbit under $f$.
+\end{lemma}
+%
+
+\begin{proof}
+Give $L$ the absolute value $|P_1/P_2|=\rho^{\deg P_1-\deg P_2}$, $\rho>1$, where $\deg$
+is the total degree, and fix an extension $|\cdot|$ to an algebraic closure
+$\overline L$ \cite[Ch.~XII]{Lan02}.  %
+Let $\sigma$ run over the at most $M$ embeddings of $E$ into $\overline L$ over $L$.  For an
+element of $E$ integral over $R$, the norm $N_{E/L}$ lies in $R$ (as $R$ is
+integrally closed) and $|N_{E/L}(y)|=\prod_\sigma|\sigma(y)|^{p^c}$ with $p^c$ the
+inseparable degree.
+
+Some $\sigma$ is \emph{bad}, that is, $|\sigma(b_i)|>1$ for some $i$: otherwise all
+conjugates of every $b_i$ have absolute value at most $1$, so the coefficients
+of their characteristic polynomials, which lie in $R$, have degree $0$, and
+every $b_i$ is algebraic over $\Fbar$, hence in $\Fbar$.  At a bad $\sigma$ put
+$R_\sigma=\max_i|\sigma(b_i)|^{1/(Q-q^i)}>1$.  As in Lemma~\ref{lem:height-facts}(a),
+$|z|>R_\sigma$ implies $|f^\sigma(z)|=|z|^Q$, so a point $z=\sigma(y)$ of finite orbit
+satisfies $|z|\le R_\sigma$ and $|f^\sigma(z)|\le R_\sigma$.  Such a $z$ lies at distance
+less than $1$ from a root of $f^\sigma$.  Otherwise $|z-\lambda|\ge1$ for all roots
+$\lambda$, listed with multiplicity, and every coefficient of $f^\sigma(X+z)=
+\prod_\lambda(X+z-\lambda)$ has absolute value at most $\prod_\lambda|z-\lambda|=|f^\sigma(z)|\le
+R_\sigma$; but $f^\sigma(X+z)=f^\sigma(X)+f^\sigma(z)$ has a coefficient $\sigma(b_i)$ of absolute
+value $R_\sigma^{Q-q^i}>R_\sigma$, because $r'>e\ge1$ gives $Q-q^i\ge q^{r'-1}(q-1)\ge2$.
+At a good $\sigma$, a point of finite orbit has $|\sigma(y)|\le1$, by the same escape
+argument.
+
+Each point $y$ of finite orbit is integral over $R$, as a root of the monic
+polynomial $f^{\circ i}-f^{\circ j}$, $i>j$.  If there were more than $Q^M$ such points,
+two of them, $y_1\neq y_2$, would have $\sigma(y_1)$ and $\sigma(y_2)$ within distance
+less than $1$ of the same root at every bad $\sigma$.  Then $|\sigma(y_1-y_2)|<1$ at the
+bad $\sigma$, of which there is at least one, and $\le1$ at the others, so the
+non-zero element $N_{E/L}(y_1-y_2)\in R$ has absolute value $<1$, which is
+impossible for a non-zero polynomial.
+\end{proof}
+
+\begin{corollary}
+\label{cor:bounded-degree}
+Let $L_0\subseteq K$ be finitely generated over $\Fbar$ and contain the coefficients
+of $f$, with $N$ non-isotrivial.  For every $B$ only finitely many torsion points
+$w$ of $N$ satisfy $[L_0(w):L_0]\le B$.
+\end{corollary}
+%
+
+\begin{proof}
+Let $R_0\subseteq L_0$ be a finitely generated $\Fbar$-algebra with fraction field
+$L_0$ containing the $b_i$.  By Noether normalization \cite[Theorem~13.3]{Eis95}
+%
+$R_0$ is finite over a polynomial ring $R=\Fbar[s_1,\dots,s_h]$, so the $b_i$ are
+integral over $R$ and $M_0=[L_0:\Frac R]$ is finite.  If $[L_0(w):L_0]\le B$, the
+forward orbit of $w$ lies in $E=L_0(w)$, of degree at most $BM_0$ over $\Frac R$,
+and consists of points of finite orbit; by Lemmas~\ref{lem:normalized}(a)
+and~\ref{lem:packing} it has at most $Q^{BM_0}$ elements.  Hence
+$f^{\circ i}(w)=f^{\circ j}(w)$ for some $j<i\le Q^{BM_0}$, and $w$ is a root of one of
+finitely many non-zero polynomials.
+\end{proof}
+
+\subsection{Torsion-dense subvarieties and the criterion}
+
+\begin{lemma}
+\label{lem:F-defined}
+An irreducible closed subvariety of $\Aff^s_K$ in which the points with
+coordinates in $\Fbar$ are Zariski dense is defined over $\Fbar$.
+\end{lemma}
+%
+
+\begin{proof}
+Let $g$ vanish on the dense set $\Sigma$ of $\Fbar$-points and write $g=\sum_k\kappa_kg_k$
+with $g_k\in\Fbar[x]$ and $\kappa_k\in K$ linearly independent over $\Fbar$.  For
+$c\in\Sigma$, $\sum_k\kappa_kg_k(c)=0$ with $g_k(c)\in\Fbar$, so every $g_k$ vanishes on
+$\Sigma$.  Hence the ideal of the variety is generated by polynomials over $\Fbar$.
+\end{proof}
+
+\begin{proposition}[Torsion-dense subvarieties]
+\label{prop:classification}
+Let $N$ be non-isotrivial and $I_1,\dots,I_s$ have coefficients in $\Fbar$, and
+let $G=N\times I_1\times\cdots\times I_s$.  An irreducible closed $Z\subseteq G$ has a
+Zariski-dense set of torsion points if and only if
+\[
+  Z=N\times T\qquad\text{or}\qquad Z=\{w\}\times T,\qquad w\in N_{\rm tor},
+\]
+with $T\subseteq\Aff^s$ irreducible and defined over $\Fbar$.
+\end{proposition}
+%
+
+\begin{proof}
+The torsion points of $G$ form $N_{\rm tor}\times\Fbar^s$ (Lemma~\ref{lem:isotrivial-torsion}).
+The varieties displayed have dense torsion, because $N_{\rm tor}$ is infinite and
+the $\Fbar$-points of $T$ are dense in $T$.  Conversely let $Z$ have dense torsion
+and let $T$ be the closure of its projection to $\Aff^s$; its $\Fbar$-points are
+dense, so $T$ is defined over $\Fbar$ by Lemma~\ref{lem:F-defined}.  If the generic
+fibre of $Z\to T$ has dimension one, $Z$ is a closed irreducible subset of
+$N\times T$ of the same dimension, so $Z=N\times T$.  Otherwise $Z\to T$ is generically
+finite.  Let $L_0$ be finitely generated over $\Fbar$, containing the coefficients
+of $f$ and of equations of $Z$.  The ideal of $Z$ contains a polynomial
+$\sum_{k\le n}c_k(y)x^k$ with $n\ge1$, $c_k\in L_0[y]$ and $c_n$ not identically zero on
+$T$, where $x$ is the coordinate of $N$ and $y$ those of the $I_j$.  At a torsion
+point $(w,c)\in Z$ with $c_n(c)\neq0$, $c\in\Fbar^s\subseteq L_0^s$, so
+$[L_0(w):L_0]\le n$, and by Corollary~\ref{cor:bounded-degree} only finitely many
+$w$ occur.  The torsion points with $c_n(c)=0$ lie in a proper closed subset of
+$Z$.  By density and irreducibility, $x$ is constant on $Z$, equal to some
+$w\in N_{\rm tor}$, and $Z=\{w\}\times T$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:criterion}
+Let $K$ be an algebraically closed field of special characteristic, let
+$I_1,\dots,I_s$ be isotrivial Drinfeld $\Fq[T]$-modules over $K$, and let $G$ be
+$I_1\times\cdots\times I_s$ or $N\times I_1\times\cdots\times I_s$ with $N$ a non-isotrivial Drinfeld
+module over $K$.  Standard Zilber--Pink holds for $G$ if and only if $s\le1$.
+\end{theorem}
+%
+%
+%
+
+\begin{proof}
+If $s\ge2$, Proposition~\ref{prop:two-isotrivial} applies.  Let $s\le1$.  By
+Lemma~\ref{lem:isotrivial-torsion}(b) we may assume $I_1$ has coefficients in
+$\Fbar$ and $N$ is normalized as in~\eqref{eq:normalized-f}.  If $\dim G\le1$,
+every irreducible subvariety is a point or $G$; a point has at most one atypical
+subvariety, itself, and $G$ has none, since a component $W$ of $G\cap S=S$ never
+satisfies $\dim W>\dim S$.
+
+Let $G=N\times I_1$.  By Proposition~\ref{prop:classification} with $s=1$, the
+irreducible curves in
+$G$ with infinitely many torsion points are $N\times\{\zeta\}$, $\zeta\in\Fbar$, and
+$\{w\}\times I_1$, $w\in N_{\rm tor}$, which are translates of $N\times0$ and $0\times I_1$ by
+torsion points, hence standard special.  Let $X\subseteq G$ be irreducible.  If $X$
+is a point or $G$, we argued above.  If $X$ is a special curve, $X$ itself is
+atypical ($1>1+1-2$) and contains every atypical subvariety of $X$, so it is the
+unique maximal one.  If $X$ is a curve that is not special, an atypical $W\subseteq
+X$ is a component of $X\cap S$ with $\dim W>\dim S-1$: if $\dim W=1$ then $W=X\subseteq S$
+with $\dim S\le1$, so $S=X$ would be special; hence $W$ is a point, $\dim S=0$,
+and $W=S$ is a torsion point of $X$.  As $X$ is not special, it has only finitely
+many torsion points, so it has only finitely many atypical subvarieties.
+\end{proof}
+
+%
+\section{Fixed products in generic characteristic: two conditional theorems}
+\label{sec:generic}
+
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\subsection{Setting}
+
+Let $\Om$ be an algebraically closed field of generic characteristic, with
+$\iota(T)=\theta$, and let $\phi_1,\dots,\phi_b$ be pairwise non-isogenous Drinfeld
+$\Fq[T]$-modules over $\Om$, all with this characteristic map, of ranks $r_i$
+with $v_p(r_i)$ independent of $i$.  We call
+\[
+  G=\prod_{i=1}^b\phi_i^{n_i},\qquad n=\sum_in_i,\qquad
+  n_{\rm rep}=\sum_{i:\ n_i\ge2}n_i,
+\]
+a \emph{normalized product}; a power of a single module is one.  Special
+subvarieties are the standard ones (Definition~\ref{def:atypical}).  We use the
+following standard description of submodules.
+
+\begin{citedthm}[Connected submodules; see \cite{Den92b,Sca02}]
+\label{thm:blocks}
+Every connected submodule $H$ of $G$ is a product $\prod_iH_i$ of connected
+submodules $H_i\subseteq\phi_i^{n_i}$; with $a_i=\dim H_i$, there is a surjective
+homomorphism $\pi_H\colon G\to G_H=\prod_i\phi_i^{n_i-a_i}$, given by matrices over the
+rings $\End(\phi_i)$, with $(\ker\pi_H)^\circ=H$.
+\end{citedthm}
+%
+%
+%
+
+The vector $a_\bullet=(a_i)$ is the \emph{type} of $H$.  For a tuple $m_\bullet$
+with $0\le a_i,m_i\le n_i$ put
+\[
+  R_-(a_\bullet,m_\bullet)=\sum_i\max(0,a_i-m_i),\qquad
+  R_+(a_\bullet,m_\bullet)=\sum_i\min(a_i,n_i-m_i).
+\]
+A case check gives
+\begin{equation}
+\label{eq:Rdiff}
+  R_+-R_-=\sum_i\min(a_i,n_i-a_i,m_i,n_i-m_i)\le\sum_i\lfloor n_i/2\rfloor .
+\end{equation}
+
+\begin{lemma}
+\label{lem:special-closure}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every irreducible component of an intersection of standard special
+subvarieties of $G$ is standard special.  Hence every irreducible $Y\subseteq G$
+lies in a smallest standard special subvariety $\langle Y\rangle=t+S_Y$, with
+$S_Y$ a connected submodule.
+\item For a homomorphism $\pi=\pi_H$ as in Theorem~\ref{thm:blocks}, images of
+standard special subvarieties are standard special, irreducible components of
+inverse images of standard special subvarieties are standard special, and
+$\langle\pi(x)\rangle=\pi(\langle x\rangle)$ for every point $x$.
+\item If $S$ and $H$ are connected submodules of types $m_\bullet$ and $a_\bullet$, then
+$\dim H-\dim(H\cap S)^\circ\le R_+(a_\bullet,m_\bullet)$.
+\end{enumerate}
+\end{lemma}
+%
+%
+
+\begin{proof}
+First, let $\pi\colon G_1\to G_2$ be a surjective homomorphism between connected
+submodules of products of Drinfeld modules, and let $\pi(x)=y$ be torsion.  Then
+the coset $x+(\ker\pi)^\circ$ contains a torsion point: if $\phi_c(y)=0$ then
+$\phi_c(x)\in\ker\pi$; some $\phi_{c'}$, $c'\neq0$, maps the finite $A$-module
+$\ker\pi/(\ker\pi)^\circ$ to $0$; and $\phi_{cc'}$, with $\ker\phi_{cc'}$ finite, is surjective on
+the connected group $(\ker\pi)^\circ$, so there is $z\in(\ker\pi)^\circ$ with
+$\phi_{cc'}(z)=\phi_{cc'}(x)$, and $x-z$ is torsion.
+
+(a) If $(t+H)\cap(t'+H')\neq\emptyset$, it is a coset of $H\cap H'$, whose components
+are cosets of $(H\cap H')^\circ$.  The pairs $(h,h')\in H\times H'$ with $h-h'=t'-t$ form a
+fibre of the surjection $H\times H'\to H+H'$, $(h,h')\mapsto h-h'$, with $\ker$ equal to the
+antidiagonal copy of $H\cap H'$; by the first paragraph each coset of the
+identity component of that subgroup in the fibre contains a torsion pair
+$(h_0,h_0')$, and then $t+h_0$ is a torsion point of the corresponding component.
+Intersections of finitely many specials suffice by Noetherianity.
+
+(b) The image of $t+S$ is $\pi(t)+\pi(S)$.  Let $C$ be a component of
+$\pi^{-1}(t'+S')$, so $C=x+\pi^{-1}(S')^\circ$ for any $x\in C$.  As $\pi$ is surjective
+and $S'$ connected, $\pi(\pi^{-1}(S')^\circ)=S'$, so there is $\tilde s\in\pi^{-1}(S')^\circ$ with
+$\pi(x-\tilde s)=t'$; by the first paragraph $(x-\tilde s)+H$ contains a torsion
+point, and $H=(\ker\pi)^\circ\subseteq\pi^{-1}(S')^\circ$, so it lies in $C$.  Now
+$\pi(\langle x\rangle)$ is special and
+contains $\pi(x)$, so $\langle\pi(x)\rangle\subseteq\pi(\langle x\rangle)$; conversely the
+component through $x$ of $\langle x\rangle\cap\pi^{-1}(\langle\pi(x)\rangle)$ is special by (a)
+and contains $x$, hence equals $\langle x\rangle$, and $\pi(\langle x\rangle)\subseteq
+\langle\pi(x)\rangle$.
+
+(c) Blockwise, $\dim(H_i\cap S_i)\ge a_i+m_i-n_i$, so $\dim H-\dim(H\cap S)^\circ\le
+\sum_i\bigl(a_i-\max(0,a_i+m_i-n_i)\bigr)=R_+$.
+\end{proof}
+
+For irreducible $Y\subseteq G$ put $\delta(Y)=\dim\langle Y\rangle-\dim Y$.  For a point $x$ the
+\emph{special type} $m_\bullet(x)$ is the type of $S_x$, and $m(x)=\sum_im_i(x)=\delta(x)$.
+An irreducible $V\subseteq X$ is \emph{optimal in $X$} if $\delta(V')>\delta(V)$ for
+every irreducible $V'$ with $V\subsetneq V'\subseteq X$; a point is optimal if
+$\{x\}$ is.  A sequence $(x_j)$ of points of an irreducible $W$ is \emph{generic
+in $W$} if every proper closed subset of $W$ contains only finitely many $x_j$.
+Every infinite set of points contains a sequence of distinct points generic in
+an irreducible closed $W$: choose an infinite subset whose Zariski closure is
+minimal among the closures of infinite subsets; that closure is irreducible
+and has the required property.  If $x$ is optimal in $X$ and $x\in W\subseteq X$, then
+$x$ is optimal in $W$.
+
+\begin{lemma}
+\label{lem:atypical-optimal}
+A maximal atypical subvariety of an irreducible $X\subseteq G$ is optimal in $X$.
+\end{lemma}
+%
+
+\begin{proof}
+Let $V$ be a component of $X\cap S$ with $\dim V>\dim X+\dim S-n$, so that
+$\delta(V)<n-\dim X$.  If $V\subsetneq V'\subseteq X$ with $\delta(V')\le\delta(V)$, then
+$\dim V'>\dim X+\dim\langle V'\rangle-n$, so the component of $X\cap\langle V'\rangle$
+containing $V'$ is atypical and strictly contains $V$, contradicting maximality.
+\end{proof}
+
+\subsection{Hypotheses}
+
+For a finitely generated extension $K$ of $\Fq(\theta)$ we fix a transcendence
+basis $\theta,u_1,\dots,u_s$ and the product-formula structure on
+$\Fq(\theta,u_1,\dots,u_s)$ given by the prime divisors of $\mathbb P^{s+1}_{\Fq}$,
+weighted by their degrees, extended to $\overline K$ as in
+Section~\ref{subsec:heights}; a tuple $x$ gets the height $h(x)=h([1:x_1:\cdots:x_n])$.
+
+We consider three hypotheses on a normalized product $G=\prod_i\phi_i^{n_i}$.
+In (H2) and (H3), $G'$ denotes any product $\prod_i\phi_i^{n'_i}$ with $0\le n'_i\le
+n_i$, again a normalized product, and the hypothesis is required for every
+such $G'$.  The hypotheses are not proved in this paper.
+
+\begin{description}[leftmargin=2.2em,style=nextline]
+\item[(H1)] \emph{Reduction to points.}  If some irreducible subvariety of $G$
+has infinitely many optimal subvarieties, then there are integers $n'_i\le n_i$
+such that some irreducible subvariety of $G'=\prod_i\phi_i^{n'_i}$ has
+infinitely many optimal points.
+\item[(H2)] \emph{Two strict ranks.}  Let $W\subseteq G'$ be irreducible and let
+$(x_j)$ be a sequence of distinct points of $W$, optimal in $W$, generic in $W$,
+with constant special type $m_\bullet$.  Then, after passing to a subsequence,
+there is a connected submodule $H$ of $G'$ of some type $a_\bullet$ such that the
+integers
+\[
+  f=\dim W-\dim\overline{\pi_H(W)},\qquad r=\dim H-\dim(H\cap S_{x_j})^\circ
+\]
+($r$ constant along the subsequence) satisfy $R_-(a_\bullet,m_\bullet)<f<r$.
+\item[(H3)] \emph{Relative finiteness.}  Let $K$ be finitely generated over
+$\Fq(\theta)$, with the $\phi_i$ defined over $K$, let $W\subseteq G'$ be irreducible and
+defined over $\overline K$, let $H$ be a connected submodule of $G'$ and
+$Y=\overline{\pi_H(W)}$.
+For every $B$, the set of $x\in W(\overline K)$ that are optimal in $W$, satisfy
+$(H\cap S_x)^\circ=0$, have $\pi_H(x)$ isolated in $Y\cap\langle\pi_H(x)\rangle$, and satisfy
+$h(\pi_H(x))\le B$, is finite.
+\end{description}
+
+By Lemma~\ref{lem:special-closure}(c), the integer $r$ in (H2) is at most
+$R_+(a_\bullet,m_\bullet)$, so (H2) implies $R_+-R_-\ge2$.
+
+\subsection{Three lemmas}
+
+In this subsection $(x_j)$ is a sequence of distinct points of an irreducible
+$W\subseteq G$, optimal in $W$, generic in $W$, with constant special type $m_\bullet$;
+$H$ is a connected submodule, $\pi=\pi_H$, $Y=\overline{\pi(W)}$, $y_j=\pi(x_j)$, and
+$f$, $r$ are as in (H2).
+
+\begin{lemma}[Isolation]
+\label{lem:isolation}
+If $r=f+1$, then for all but finitely many $j$ the point $y_j$ is isolated in
+$Y\cap\langle y_j\rangle$.
+\end{lemma}
+%
+
+\begin{proof}
+By generic flatness there is a dense open $U\subseteq Y$ over which $W\to Y$ is flat,
+with fibres of pure dimension $f$; by genericity $y_j\in U$ for almost all $j$.
+Suppose an irreducible curve $C\subseteq Y\cap\langle y_j\rangle$ passes through $y_j$;
+replacing $C$ by $C\cap U$, the component through $x_j$ of $W\cap\pi^{-1}(C)$ has
+dimension at least $f+1$, because flat morphisms of finite type are open.  By
+Lemma~\ref{lem:special-closure}(b) it lies in a component of
+$\pi^{-1}(\langle y_j\rangle)=\pi^{-1}(\pi(\langle x_j\rangle))$, a special subvariety whose
+direction is $S_{x_j}+H$, of dimension $m+r$ (here $m=\sum m_i$).  Its defect is
+therefore at most $m+r-(f+1)=m=\delta(x_j)$, contradicting the optimality of $x_j$.
+\end{proof}
+
+\begin{lemma}[Removing a fixed direction]
+\label{lem:remove-fixed}
+Suppose a connected submodule $J\neq0$ satisfies $J\subseteq S_{x_j}$ for all $j$.  Let
+$\pi_J\colon G\to G_J$ be as in Theorem~\ref{thm:blocks} and $W'=\overline{\pi_J(W)}$.
+Then $\pi_J|_W$ is generically finite, and after passing to a subsequence the
+points $\pi_J(x_j)$ are distinct, generic in $W'$, optimal in $W'$, of special type
+$m_i-\dim J_i$.
+\end{lemma}
+%
+
+\begin{proof}
+If the generic fibre of $\pi_J|_W$ had positive dimension, every fibre would,
+and the component through $x_j$ of $W\cap(x_j+J)$, which lies in
+$\langle x_j\rangle+J=\langle x_j\rangle$, would have defect less than $\delta(x_j)$.
+Hence $\pi_J|_W$ is generically finite, finite and flat over a dense open
+$U\subseteq W'$.  Images of a generic sequence under a dominant map are generic,
+and the finite fibres over $U$ give infinitely many distinct images.  By
+Lemma~\ref{lem:special-closure}(b), $\langle\pi_J(x_j)\rangle=\pi_J(\langle x_j\rangle)$ has
+direction $\pi_J(S_{x_j})$, of type $m_i-\dim J_i$ and dimension $\delta(x_j)-\dim J$.
+If $V'\subseteq W'$ is irreducible, strictly contains $\pi_J(x_j)\in U$, and has
+$\delta(V')\le\delta(x_j)-\dim J$, the component $V$ through $x_j$ of $W\cap\pi_J^{-1}(V')$
+dominates $V'$ and has its dimension, so $V\supsetneq\{x_j\}$, and $\langle V\rangle$ lies in
+a component of $\pi_J^{-1}(\langle V'\rangle)$, of dimension $\dim\langle V'\rangle+\dim J$.  Then
+$\delta(V)\le\delta(V')+\dim J\le\delta(x_j)$, contradicting optimality.
+\end{proof}
+
+\begin{lemma}
+\label{lem:three-conditions}
+Assume (H3).  It is impossible that $r=\dim H$, $r=f+1$ and $h(y_j)$ is bounded,
+along a subsequence.
+\end{lemma}
+%
+%
+
+\begin{proof}
+All data are defined over $\overline K$ for a finitely generated $K$.  An optimal
+point $x_j$ is an isolated point of $W\cap\langle x_j\rangle$, since a positive-dimensional
+component through it would have smaller defect; so $x_j\in W(\overline K)$.  The
+condition $r=\dim H$ means $(H\cap S_{x_j})^\circ=0$.  By Lemma~\ref{lem:isolation},
+almost all $y_j$ are isolated in $Y\cap\langle y_j\rangle$.  So infinitely many distinct
+$x_j$ belong to the set of (H3) for a suitable $B$, which is finite.
+\end{proof}
+
+\subsection{The conditional theorems}
+
+\begin{theorem}
+\label{thm:curves-cond}
+Let $G$ be a normalized product in generic characteristic, with a common
+characteristic map, and assume (H2) and (H3).  Every irreducible curve
+$X\subseteq G$ has only finitely many optimal points of special dimension at most
+two.
+\end{theorem}
+%
+%
+%
+%
+
+\begin{proof}
+Suppose not, and take a sequence of distinct optimal points of $X$ of special
+dimension $m\le2$, generic in $X$ (a curve) and with constant type $m_\bullet$.  By
+(H2) there is $H$ with $R_-<f<r\le R_+$, so $R_+-R_-\ge2$ and, by~\eqref{eq:Rdiff},
+$m=\sum_im_i\ge2$; hence $m=2$.  As $\dim X=1$, $f\in\{0,1\}$, so $f=1$, $R_-=0$
+(that is, $a_i\le m_i$ for all $i$), and $r\ge2$.  Since $r\le\dim H=\sum a_i\le m=2$, we
+get $r=\dim H=2=f+1$.  Moreover $f=1=\dim X$ means that $\pi_H(X)$ is a point,
+so $h(y_j)$ is constant.  This contradicts Lemma~\ref{lem:three-conditions}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:nrep-cond}
+Let $G=\prod_i\phi_i^{n_i}$ be a normalized product in generic characteristic: the
+$\phi_i$ are pairwise non-isogenous Drinfeld $\Fq[T]$-modules with a common
+characteristic map $T\mapsto\theta$, $\theta$ transcendental, and with $v_p(\operatorname{rank}\phi_i)$
+independent of $i$; special subvarieties are the torsion translates of
+connected submodules.  Assume (H1), (H2) and (H3), and $n_{\rm rep}\le4$.  Then
+every irreducible subvariety of $G$ has only finitely many optimal
+subvarieties, and in particular only finitely many maximal atypical
+subvarieties.
+\end{theorem}
+%
+%
+%
+%
+
+\begin{proof}
+\emph{Step 1: reduction to points.}  Suppose an irreducible subvariety has
+infinitely many optimal subvarieties.  By (H1), for some $n'_i\le n_i$ an
+irreducible subvariety of $G'=\prod_i\phi_i^{n'_i}$ has infinitely many optimal
+points, and $n'_{\rm rep}\le n_{\rm rep}\le4$, because lowering a multiplicity never
+raises $n_{\rm rep}$.  Choose a sequence of distinct such points, generic in an
+irreducible $W$ and of constant special type.  While some connected
+$J\neq0$ lies in $S_{x_j}$ for infinitely many $j$, pass to that subsequence and
+apply Lemma~\ref{lem:remove-fixed}; the multiplicities, hence $n_{\rm rep}$, do not
+increase, and the dimension drops, so this stops.  Now no connected $J\neq0$ lies
+in $S_{x_j}$ for infinitely many $j$.  In particular $m_i=0$ for every block with
+$n'_i=1$, since $m_i=1$ there would give $J=\phi_i$; here we use that $S_{x_j}$ is a
+product of block submodules (Theorem~\ref{thm:blocks}).
+
+\emph{Step 2: the two profiles.}  By (H2) and~\eqref{eq:Rdiff},
+$2\le R_+-R_-\le\sum_i\lfloor n'_i/2\rfloor$.  With $n'_{\rm rep}\le4$ the blocks of size at
+least two have sizes $\{4\}$ or $\{2,2\}$, the other possibilities giving a sum at
+most $1$.  In the case $\{4\}$ the inequality forces $a_i=m_i=2$ on that block, and
+in the case $\{2,2\}$ it forces $a_i=m_i=1$ on both blocks; singleton blocks
+contribute $0$ to~\eqref{eq:Rdiff}.  Hence $m=2$, $R_+-R_-=2$ exactly, and the
+strict inequalities $R_-<f<r\le R_+$ give $f=R_-+1$ and $r=R_+=f+1$.  Moreover
+$R_+=\dim H$: on the repeated blocks $\min(a_i,n'_i-m_i)=a_i$, and on a singleton
+block $m_i=0$ and $\min(a_i,1)=a_i$.  So $r=\dim H$.
+
+\emph{Step 3: bounded projected height.}  Let $\pi=\pi_H$, $Y=\overline{\pi(W)}$ and
+$y_j=\pi(x_j)$.  By Lemma~\ref{lem:isolation} almost all $y_j$ are isolated in
+$Y\cap\langle y_j\rangle$.  The direction $\pi(S_{x_j})$ of $\langle y_j\rangle$
+(Lemma~\ref{lem:special-closure}(b)) has dimension $m-\dim(H\cap S_{x_j})^\circ=2$ and
+lies in the repeated part $G'_{\rm rep}=\prod_{n'_i\ge2}\phi_i^{n'_i-a_i}$ of $G'_H$,
+which has dimension $4-2=2$ in both profiles; so it equals $G'_{\rm rep}$.  Let
+$\rho\colon G'_H\to\prod_{n'_i=1}\phi_i^{1-a_i}$ be the projection onto the remaining
+coordinates.  Then $\langle y_j\rangle=y_j+G'_{\rm rep}=\rho^{-1}(\rho(y_j))$ and $\rho(y_j)$ is
+torsion.  If there are no remaining coordinates, isolation says that $Y$ is a
+point.  Otherwise $y_j$ is isolated in the fibre of $\rho|_Y$ through it; since
+every fibre of $\rho|_Y$ has, at each of its points, dimension at least
+$\dim Y-\dim\overline{\rho(Y)}$, the map $\rho|_Y$ is generically finite.  Each
+coordinate function of $G'_H$ satisfies on $Y$ a polynomial equation over the
+function field of $\overline{\rho(Y)}$; on a dense open subset of $Y$, which contains
+almost all $y_j$ by genericity, the leading coefficients and denominators do not
+vanish, and the root bound gives $h(y_j)\le C(1+h(\rho(y_j)))$.  The torsion
+point $\rho(y_j)$ of a product of fixed Drinfeld modules has bounded height by
+Lemma~\ref{lem:height-facts}(d) applied to each factor.  So $h(y_j)$ is bounded.
+
+Steps 2 and 3 contradict Lemma~\ref{lem:three-conditions}.  The last assertion
+follows from Lemma~\ref{lem:atypical-optimal}.
+\end{proof}
+
+%
+\section*{Declaration of generative AI assistance}
+
+%
+%
+%
+%
+The author used Claude (Anthropic) and ChatGPT/Codex (OpenAI) as research and
+software-assistance tools for exploratory mathematics, manuscript
+organization, citation checking, and language editing.  The AI-assisted
+workflow included separate referee passes and searches of the prior
+literature; these were automated checks, not human peer review.  The author
+reviewed and approved the final manuscript and accepts full responsibility for
+its contents.
+
+%
+%
+%
+%
+\raggedright
+\begin{thebibliography}{BMZ07}
+
+\bibitem[AABP24]{AABP24}
+B.~Anglès, C.~Armana, V.~Bosser and F.~Pazuki,
+\newblock Drinfeld singular moduli, hyperbolas, and units,
+\newblock preprint, arXiv:2404.01075, 2024.
+
+\bibitem[BG06]{BG06}
+E.~Bombieri and W.~Gubler,
+\newblock \emph{Heights in Diophantine Geometry},
+\newblock New Math. Monogr. 4, Cambridge University Press, 2006.
+
+\bibitem[BG]{BG}
+V.~Bosser and A.~Galateau,
+\newblock Lower bounds for the canonical height on Drinfeld modules,
+\newblock preprint.
+%
+
+\bibitem[BK25]{BK25}
+G.~Binyamini and F.~Kato,
+\newblock Rational points of rigid-analytic sets: a Pila--Wilkie type theorem,
+\newblock \emph{Algebra Number Theory} \textbf{19} (2025); arXiv:2203.10530.
+%
+
+\bibitem[BMZ99]{BMZ99}
+E.~Bombieri, D.~Masser and U.~Zannier,
+\newblock Intersecting a curve with algebraic subgroups of multiplicative
+groups,
+\newblock \emph{Int. Math. Res. Not.} 1999, no.~20, 1119--1140.
+
+\bibitem[BMZ07]{BMZ07}
+E.~Bombieri, D.~Masser and U.~Zannier,
+\newblock Anomalous subvarieties---structure theorems and applications,
+\newblock \emph{Int. Math. Res. Not.} 2007, no.~19, Art. ID rnm057.
+
+\bibitem[BNS26]{BNS26}
+G.~Binyamini, D.~Novikov and F.~Saettone,
+\newblock Ax--Schanuel for the Drinfeld $j$-function,
+\newblock preprint, arXiv:2609.37595, 2026.
+%
+
+\bibitem[Bre05]{Bre05}
+F.~Breuer,
+\newblock The André--Oort conjecture for products of Drinfeld modular curves,
+\newblock \emph{J. Reine Angew. Math.} \textbf{579} (2005), 115--144.
+
+\bibitem[Bre12]{Bre12}
+F.~Breuer,
+\newblock Special subvarieties of Drinfeld modular varieties,
+\newblock \emph{J. Reine Angew. Math.} \textbf{668} (2012), 35--57.
+
+\bibitem[Dem16]{Dem16}
+L.~Demangos,
+\newblock Some examples toward a Manin--Mumford conjecture for abelian
+uniformizable $T$-modules,
+\newblock \emph{Ann. Fac. Sci. Toulouse Math. (6)} \textbf{25} (2016),
+171--190.
+
+\bibitem[Den92a]{Den92a}
+L.~Denis,
+\newblock Hauteurs canoniques et modules de Drinfeld,
+\newblock \emph{Math. Ann.} \textbf{294} (1992), 213--223.
+
+\bibitem[Den92b]{Den92b}
+L.~Denis,
+\newblock Géométrie diophantienne sur les modules de Drinfeld,
+\newblock in \emph{The Arithmetic of Function Fields} (Columbus, OH, 1991),
+de Gruyter, 1992, 285--302.
+
+\bibitem[DGH21]{DGH21}
+V.~Dimitrov, Z.~Gao and P.~Habegger,
+\newblock Uniformity in Mordell--Lang for curves,
+\newblock \emph{Ann. of Math. (2)} \textbf{194} (2021), 237--298.
+
+\bibitem[Dri74]{Dri74}
+V.~G. Drinfeld,
+\newblock Elliptic modules,
+\newblock \emph{Mat. Sb. (N.S.)} \textbf{94} (1974), 594--627; English
+transl. \emph{Math. USSR-Sb.} \textbf{23} (1974), 561--592.
+
+\bibitem[Eis95]{Eis95}
+D.~Eisenbud,
+\newblock \emph{Commutative Algebra with a View Toward Algebraic Geometry},
+\newblock Grad. Texts in Math. 150, Springer, 1995.
+
+\bibitem[EY03]{EY03}
+B.~Edixhoven and A.~Yafaev,
+\newblock Subvarieties of Shimura varieties,
+\newblock \emph{Ann. of Math. (2)} \textbf{157} (2003), 621--645.
+
+\bibitem[Ful98]{Ful98}
+W.~Fulton,
+\newblock \emph{Intersection Theory}, 2nd ed.,
+\newblock Springer, 1998.
+
+\bibitem[GGK21]{GGK21}
+Z.~Gao, T.~Ge and L.~Kühne,
+\newblock The uniform Mordell--Lang conjecture,
+\newblock preprint, arXiv:2105.15085, 2021.
+
+\bibitem[GH13]{GH13}
+D.~Ghioca and L.-C. Hsia,
+\newblock Torsion points in families of Drinfeld modules,
+\newblock \emph{Acta Arith.} \textbf{161} (2013), 219--240.
+
+\bibitem[Ghi05]{Ghi05}
+D.~Ghioca,
+\newblock The Mordell--Lang theorem for Drinfeld modules,
+\newblock \emph{Int. Math. Res. Not.} 2005, no.~53, 3273--3307.
+
+\bibitem[Ghi06]{Ghi06}
+D.~Ghioca,
+\newblock Equidistribution for torsion points of a Drinfeld module,
+\newblock \emph{Math. Ann.} \textbf{336} (2006), 841--865.
+
+\bibitem[Ghi07]{Ghi07}
+D.~Ghioca,
+\newblock The Lehmer inequality and the Mordell--Weil theorem for Drinfeld
+modules,
+\newblock \emph{J. Number Theory} \textbf{122} (2007), 37--68.
+
+\bibitem[Ghi09]{Ghi09}
+D.~Ghioca,
+\newblock Points of small height on varieties defined over a function field,
+\newblock \emph{Canad. Math. Bull.} \textbf{52} (2009), 237--244.
+
+\bibitem[Gos96]{Gos96}
+D.~Goss,
+\newblock \emph{Basic Structures of Function Field Arithmetic},
+\newblock Ergeb. Math. Grenzgeb. (3) 35, Springer, 1996.
+
+\bibitem[GT08]{GT08}
+D.~Ghioca and T.~J. Tucker,
+\newblock A dynamical version of the Mordell--Lang conjecture for the additive
+group,
+\newblock \emph{Compos. Math.} \textbf{144} (2008), 304--316.
+
+\bibitem[Hay79]{Hay79}
+D.~R. Hayes,
+\newblock Explicit class field theory in global function fields,
+\newblock in \emph{Studies in Algebra and Number Theory}, Adv. Math. Suppl.
+Stud. 6, Academic Press, 1979, 173--217.
+
+\bibitem[Hei83]{Hei83}
+J.~Heintz,
+\newblock Definability and fast quantifier elimination in algebraically closed
+fields,
+\newblock \emph{Theoret. Comput. Sci.} \textbf{24} (1983), 239--277.
+
+\bibitem[Hub13]{Hub13}
+P.~Hubschmid,
+\newblock The André--Oort conjecture for Drinfeld modular varieties,
+\newblock \emph{Compos. Math.} \textbf{149} (2013), 507--567;
+arXiv:1201.5556.
+
+\bibitem[Ing14]{Ing14}
+P.~Ingram,
+\newblock A lower bound for the canonical height associated to a Drinfeld
+module,
+\newblock \emph{Int. Math. Res. Not.} 2014; arXiv:1210.2340.
+%
+
+\bibitem[Kuh21]{Kuh21}
+L.~Kühne,
+\newblock Equidistribution in families of abelian varieties and uniformity,
+\newblock preprint, arXiv:2101.10272, 2021.
+
+\bibitem[Lan02]{Lan02}
+S.~Lang,
+\newblock \emph{Algebra}, revised 3rd ed.,
+\newblock Grad. Texts in Math. 211, Springer, 2002.
+
+\bibitem[Pin05a]{Pin05a}
+R.~Pink,
+\newblock A combination of the conjectures of Mordell--Lang and André--Oort,
+\newblock in \emph{Geometric Methods in Algebra and Number Theory}, Progr.
+Math. 235, Birkhäuser, 2005, 251--282.
+
+\bibitem[Pin05b]{Pin05b}
+R.~Pink,
+\newblock A common generalization of the conjectures of André--Oort,
+Manin--Mumford, and Mordell--Lang,
+\newblock preprint, 2005.
+
+\bibitem[Pin13]{Pin13}
+R.~Pink,
+\newblock Compactification of Drinfeld modular varieties and Drinfeld modular
+forms of arbitrary rank,
+\newblock \emph{Manuscripta Math.} \textbf{140} (2013), 333--361.
+
+\bibitem[PR09]{PR09}
+R.~Pink and E.~Rütsche,
+\newblock Adelic openness for Drinfeld modules in generic characteristic,
+\newblock \emph{J. Number Theory} \textbf{129} (2009), 882--907.
+
+\bibitem[PZ08]{PZ08}
+J.~Pila and U.~Zannier,
+\newblock Rational points in periodic analytic sets and the Manin--Mumford
+conjecture,
+\newblock \emph{Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.} \textbf{19}
+(2008), 149--162.
+
+\bibitem[Ros02]{Ros02}
+M.~Rosen,
+\newblock \emph{Number Theory in Function Fields},
+\newblock Grad. Texts in Math. 210, Springer, 2002.
+
+\bibitem[Sca02]{Sca02}
+T.~Scanlon,
+\newblock Diophantine geometry of the torsion of a Drinfeld module,
+\newblock \emph{J. Number Theory} \textbf{97} (2002), 10--25.
+
+\bibitem[Ull98]{Ull98}
+E.~Ullmo,
+\newblock Positivité et discrétion des points algébriques des courbes,
+\newblock \emph{Ann. of Math. (2)} \textbf{147} (1998), 167--179.
+
+\bibitem[Yua21]{Yua21}
+X.~Yuan,
+\newblock Arithmetic bigness and a uniform Bogomolov-type result,
+\newblock preprint, arXiv:2108.05625, 2021.
+
+\bibitem[Zha98]{Zha98}
+S.-W. Zhang,
+\newblock Equidistribution of small points on abelian varieties,
+\newblock \emph{Ann. of Math. (2)} \textbf{147} (1998), 159--165.
+
+\bibitem[Zil02]{Zil02}
+B.~Zilber,
+\newblock Exponential sums equations and the Schanuel conjecture,
+\newblock \emph{J. London Math. Soc. (2)} \textbf{65} (2002), 27--44.
+
+\end{thebibliography}
+
+\end{document}
